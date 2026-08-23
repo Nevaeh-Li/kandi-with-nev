@@ -1299,6 +1299,22 @@
             }
         }
 
+        /* MOBILE-ONLY UI SAFETY: never show the mobile bottom bar or mobile overlay on desktop.
+           Some mobile JS may set inline display values, so !important is intentional here. */
+        @media (min-width: 801px) {
+            #mobileActionBar, #mobileBackdrop {
+                display: none !important;
+                visibility: hidden !important;
+                pointer-events: none !important;
+            }
+            body.mobile-tools-open #mobileActionBar,
+            body.mobile-tools-open #mobileBackdrop {
+                display: none !important;
+                visibility: hidden !important;
+                pointer-events: none !important;
+            }
+        }
+
         @media (max-width: 420px) {
             #workspace canvas#stringCanvas {
                 width: min(94vw, calc(100dvh - var(--header-height) - 86px));
@@ -1315,6 +1331,9 @@
 <style id="mobile-construction-popup">
 @media (max-width: 768px) {
   #mobileConstructionOverlay {
+    display: none !important;
+  }
+  #mobileConstructionOverlay-original-disabled {
     position: fixed; inset: 0; z-index: 99999;
     display: flex; align-items: center; justify-content: center;
     padding: 24px; box-sizing: border-box;
@@ -1333,6 +1352,116 @@
 }
 @media (min-width: 769px) { #mobileConstructionOverlay { display:none !important; } }
 </style>
+
+<style id="mobile-v2">
+/* Mobile-only UI is hidden by default. It is enabled only inside the mobile breakpoint. */
+#mobileLangSwitch,
+#mobileWelcomeToggle,
+#mobileWelcomePanel,
+#mobileToolbar,
+#mobilePanelBackdrop,
+#mobileInfoPanel,
+#mobileWatermarkChoices,
+#mobileWatermarkHint {
+  display: none !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  #mobileToolbar, #mobilePanelBackdrop { display:block !important; visibility:visible; pointer-events:auto; }
+  #mobileToolbar { display:grid !important; }
+  #mobilePanelBackdrop { pointer-events:none; }
+  #mobileWelcomePanel { display:none !important; visibility:visible; pointer-events:none; }
+  #mobileInfoPanel { display:none !important; visibility:visible; pointer-events:none; }
+  :root { --header-height: 58px; }
+  html, body { width:100%; height:100%; height:100dvh; overflow:hidden; }
+  body { background:#f7f4ef; }
+  header { height:var(--header-height); min-height:var(--header-height); padding:4px 10px; position:relative; }
+  .main-header-title { font-size:clamp(1.45rem,7.4vw,2rem); }
+  .header-subtext { display:none; }
+  #main-container { height:calc(100dvh - var(--header-height)); display:block; overflow:hidden; position:relative; }
+  #sidebar { position:fixed; inset:auto 0 0 0; width:100%; height:min(78dvh,720px); max-height:78dvh; padding:18px 14px calc(74px + env(safe-area-inset-bottom)); border-radius:20px 20px 0 0; box-shadow:0 -12px 40px rgba(0,0,0,.18); z-index:3000; transform:translateY(105%); transition:transform .24s ease; overflow:hidden; }
+  body.mobile-tools-open #sidebar { transform:translateY(0); }
+  #sidebar-resize-handle { display:none; }
+  .sidebar-scroll-area { gap:12px; padding-bottom:12px; }
+  .sidebar-scroll-area > .welcome-header, .sidebar-scroll-area > .welcome-desc, .sidebar-scroll-area > .welcome-divider { display:none !important; }
+  #sidebar .sidebar-scroll-area > div:first-of-type { display:none; }
+  #mobileConstructionOverlay { display:none !important; }
+  #workspace { width:100%; height:100%; padding:10px 8px calc(74px + env(safe-area-inset-bottom)); box-sizing:border-box; display:flex; align-items:flex-start; justify-content:center; overflow:hidden; position:relative; }
+  #workspace canvas#stringCanvas { width:min(94vw, calc(100dvh - var(--header-height) - 150px)); height:min(94vw, calc(100dvh - var(--header-height) - 150px)); max-width:100%; max-height:calc(100dvh - var(--header-height) - 150px); border-radius:14px; touch-action:none; }
+  .save-widget-container { position:absolute !important; top:8px !important; left:8px !important; right:auto !important; z-index:2100; }
+  .save-tab-btn { width:42px; height:42px; min-height:42px; padding:0; border-radius:12px; display:flex; align-items:center; justify-content:center; }
+  .save-tab-btn span { display:none !important; }
+  #saveDropdown { display:none !important; }
+  #sideTray { position:fixed !important; left:50% !important; right:auto !important; bottom:calc(64px + env(safe-area-inset-bottom)) !important; top:auto !important; transform:translateX(-50%) !important; width:calc(100vw - 20px) !important; max-width:520px; height:64px !important; max-height:none !important; padding:5px 8px !important; border-radius:14px !important; box-sizing:border-box; z-index:2600; }
+  #sideTrayLabel { display:none !important; }
+  #sideTrayItems { height:100%; max-height:none !important; display:flex !important; align-items:center; justify-content:flex-start; overflow-x:auto; overflow-y:hidden; gap:7px; padding:0 2px; }
+  #sideTrayItems .tray-bead-item { flex:0 0 auto; }
+  #recentColorsFloat.mobile-recent-colors { display:block !important; position:static !important; width:auto !important; max-width:none !important; margin-top:10px; padding:8px 0 0 !important; border:0 !important; border-top:1px solid #eee !important; border-radius:0 !important; box-shadow:none !important; background:transparent !important; }
+  #recentColorsFloat.mobile-recent-colors #recentColorsFloatHeader { cursor:default; }
+  #recentColorsFloat.mobile-recent-colors #beadCounts { display:none !important; }
+  #beadContextMenu { z-index:5000; }
+  #mobileToolbar { position:fixed; left:0; right:0; bottom:0; padding:6px 8px calc(6px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.97); border-top:1px solid #ddd; box-shadow:0 -5px 20px rgba(0,0,0,.10); z-index:4000; display:grid; grid-template-columns:repeat(5,1fr); gap:7px; backdrop-filter:blur(12px); }
+  #mobileToolbar button { height:52px; min-width:0; border:1px solid #e3e3e3; background:#fff; border-radius:13px; display:flex; align-items:center; justify-content:center; color:#333; touch-action:manipulation; }
+  #mobileToolbar button.active { background:#fff0f5; border-color:#ff7b9c; color:#ff4d7c; }
+  #mobileToolbar svg { width:23px; height:23px; }
+  .mobile-toolbar-bead { width:21px; height:25px; border-radius:6px; background:#ff4646; box-shadow:inset 0 2px 4px rgba(255,255,255,.45), inset 0 -2px 4px rgba(0,0,0,.16); }
+  #mobileColorDot { width:25px; height:25px; border-radius:50%; background:#ff4646; border:1px solid rgba(0,0,0,.14); }
+  .mobile-toolbar-charm { width:25px; height:25px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; color:#222; }
+  .mobile-toolbar-info { width:25px; height:25px; border:2px solid currentColor; border-radius:50%; display:flex; align-items:center; justify-content:center; font:bold 18px Georgia,serif; }
+  #mobilePanelBackdrop { position:fixed; inset:0; background:rgba(0,0,0,.26); opacity:0; pointer-events:none; transition:opacity .2s; z-index:2900; }
+  body.mobile-tools-open #mobilePanelBackdrop { opacity:1; pointer-events:auto; }
+  #mobileWelcomeToggle { position:fixed; display:block !important; visibility:visible; pointer-events:auto; left:8px; top:64px; z-index:2200; background:rgba(255,255,255,.94); border:1px solid #eee; border-radius:0 0 11px 11px; padding:6px 10px; font-size:.72rem; font-weight:800; box-shadow:0 3px 12px rgba(0,0,0,.08); }
+  #mobileWelcomeChevron { margin-left:6px; font-size:.65rem; }
+  #mobileWelcomePanel { position:fixed; left:8px; right:8px; top:95px; max-height:38dvh; overflow:auto; z-index:2199; background:rgba(255,255,255,.97); border:1px solid #eee; border-radius:14px; padding:12px 14px; box-shadow:0 8px 24px rgba(0,0,0,.12); display:none; }
+  #mobileWelcomePanel.open { display:block !important; pointer-events:auto; }
+  #mobileWelcomeText { white-space:pre-line; font-size:.76rem; line-height:1.5; color:#333; }
+  #mobileLangSwitch { display:flex !important; }
+  .sidebar-scroll-area > .welcome-header .lang-switch { display:none !important; }
+  .lang-switch { position:fixed !important; top:8px !important; left:8px !important; z-index:5000 !important; background:rgba(255,255,255,.96); border-radius:9px; padding:3px 5px; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+  .lang-opt { padding:3px 5px; }
+  #mobileInfoPanel { position:fixed; left:10px; right:10px; bottom:calc(72px + env(safe-area-inset-bottom)); max-height:65dvh; overflow:auto; background:#fff; border-radius:18px; padding:12px 14px 18px; z-index:4500; box-shadow:0 12px 35px rgba(0,0,0,.2); display:none; }
+  #mobileInfoPanel.open { display:block !important; pointer-events:auto; }
+  .mobile-sheet-handle { width:42px; height:4px; border-radius:4px; background:#ccc; margin:0 auto 10px; }
+  .mobile-info-title { font-weight:800; font-size:1rem; margin-bottom:8px; }
+  #mobileInfoCounts .bead-count-section { margin-bottom:12px; }
+  #mobileInfoCounts .bead-count-section-title { display:flex; justify-content:space-between; font-weight:800; margin-bottom:6px; }
+  #mobileInfoCounts .bead-count-row { display:flex; align-items:center; gap:7px; padding:5px 0; border-bottom:1px solid #f0f0f0; }
+  #mobileInfoCounts .bead-count-preview { width:34px; height:34px; display:flex; align-items:center; justify-content:center; }
+  #mobileInfoCounts .bead-count-preview canvas { max-width:34px; max-height:34px; }
+  #mobileInfoCounts .bead-count-number { font-weight:800; }
+  #watermarkPreviewModal { width:calc(100vw - 20px) !important; max-height:calc(100dvh - 20px); overflow:auto; }
+  #watermarkPreviewImgWrap { max-height:52dvh; }
+  #watermarkPreviewImg { max-height:52dvh; object-fit:contain; }
+  #mobileWatermarkChoices { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin:10px 0; }
+  #mobileWatermarkChoices button { min-height:38px; border:1px solid #ddd; border-radius:9px; background:#fff; font-weight:700; font-size:.72rem; }
+  #mobileWatermarkChoices button.active { border-color:#ff7b9c; background:#fff0f5; color:#d9366b; }
+  #mobileWatermarkHint { font-size:.72rem; color:#777; text-align:center; margin:4px 0 8px; }
+  #watermarkPreviewBackBtn { display:none; }
+  #watermarkPreviewDownloadBtn { display:none; }
+  /* mobile: no guide labels or dashed reference lines */
+  #lblGuide, #toggleGuideOn, #toggleGuideOff { display:none !important; }
+}
+</style>
+
+<style id="desktop-hide-mobile-only-ui">
+/* Mobile-only UI must never appear on desktop. */
+@media (min-width: 769px) {
+  #mobileWelcomeToggle,
+  #mobileWelcomePanel,
+  #mobileToolbar,
+  #mobilePanelBackdrop,
+  #mobileInfoPanel,
+  #mobileLangSwitch,
+  #mobileWatermarkChoices,
+  #mobileWatermarkHint {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+</style>
+
 </head>
 <body><div id="mobileConstructionOverlay" role="dialog" aria-modal="true" aria-labelledby="mobileConstructionTitle">
   <div id="mobileConstructionPopup">
@@ -1346,6 +1475,7 @@
 
     <header>
         <h1 class="main-header-title" id="txtMainTitle">KANDI WITH NEV</h1>
+        <div id="mobileLangSwitch" class="lang-switch"><span class="lang-opt" id="mobileLangENG">ENG</span><span>/</span><span class="lang-opt active" id="mobileLangZH">中文</span></div>
         <p class="header-subtext" id="txtSubTitle">小红书 @獭类生物Nev | @Nev獭（工作号）</p>
     </header>
 
@@ -1407,7 +1537,7 @@ Peace Love Unity Respect ❤ - Nev</p>
                     </div>
                 </div>
 
-                <div class="section">
+                <div class="section" id="mobileBeadSection">
                     <div class="section-title" id="lblBeadLib">珠子库</div>
 
                     <div class="control-row" style="align-items: center;">
@@ -1484,7 +1614,7 @@ Peace Love Unity Respect ❤ - Nev</p>
                     </div>
                 </div>
 
-                <div class="section">
+                <div class="section" id="mobileAttrSection">
                     <div class="control-row">
                         <label style="margin:0; font-size:0.9rem;" id="lblAttrEdit">属性编辑</label>
                         <span id="selectionBadge" class="selected-badge" style="display:none;">未选中</span>
@@ -1567,7 +1697,7 @@ Peace Love Unity Respect ❤ - Nev</p>
                     </div>
                 </div>
 
-                <div class="section">
+                <div class="section" id="mobileCharmSection">
                     <label style="font-size:0.9rem;" id="lblCustomCharms">自定义挂件 (Charms)</label>
                     <button class="btn btn-secondary" id="uploadCharmBtn" style="width:100%;">上传新挂件</button>
                     <input type="file" id="charmInput" class="hidden-input" accept="image/*" multiple>
@@ -1614,6 +1744,28 @@ Peace Love Unity Respect ❤ - Nev</p>
         </div>
     </div>
 
+
+    <div id="mobileWelcomeToggle" aria-expanded="false">
+        <span id="mobileWelcomeLabel">WELCOME!</span><span id="mobileWelcomeChevron">▼</span>
+    </div>
+    <div id="mobileWelcomePanel">
+        <div id="mobileWelcomeText"></div>
+    </div>
+    <div id="mobileToolbar" aria-label="Mobile tools">
+        <button type="button" id="mobileBgBtn" aria-label="Upload background">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 16V3"/><path d="m7 8 5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+        </button>
+        <button type="button" id="mobileBeadBtn" aria-label="Beads"><span class="mobile-toolbar-bead"></span></button>
+        <button type="button" id="mobileColorBtn" aria-label="Colors"><span id="mobileColorDot"></span></button>
+        <button type="button" id="mobileCharmBtn" aria-label="Charms"><span class="mobile-toolbar-charm">★</span></button>
+        <button type="button" id="mobileInfoBtn" aria-label="Info"><span class="mobile-toolbar-info">i</span></button>
+    </div>
+    <div id="mobilePanelBackdrop"></div>
+    <div id="mobileInfoPanel" role="dialog" aria-modal="true">
+        <div class="mobile-sheet-handle"></div>
+        <div class="mobile-info-title" id="mobileInfoTitle">珠子统计</div>
+        <div id="mobileInfoCounts"></div>
+    </div>
     <div id="drag-ghost"></div>
     <input id="directLetterEditor" maxlength="1" aria-label="Edit letter">
 
@@ -2583,13 +2735,13 @@ Peace Love Unity Respect ❤ - Nev</p>
 
         function addRecentColor(hex) {
             if (!hex) return;
-            recentColors = [hex.toLowerCase(), ...recentColors.filter(c => c.toLowerCase() !== hex.toLowerCase())].slice(0, 6);
+            recentColors = [hex.toLowerCase(), ...recentColors.filter(c => c.toLowerCase() !== hex.toLowerCase())].slice(0, 8);
             localStorage.setItem('kandi_recent_colors', JSON.stringify(recentColors));
             renderRecentColors();
         }
         function addRecentColor(hex) {
             if (!hex) return;
-            recentColors = [hex.toLowerCase(), ...recentColors.filter(c => c.toLowerCase() !== hex.toLowerCase())].slice(0, 6);
+            recentColors = [hex.toLowerCase(), ...recentColors.filter(c => c.toLowerCase() !== hex.toLowerCase())].slice(0, 8);
             localStorage.setItem('kandi_recent_colors', JSON.stringify(recentColors));
             renderRecentColors();
         }
@@ -4364,7 +4516,9 @@ Peace Love Unity Respect ❤ - Nev</p>
             const distanceFromString = Math.abs(
                 Math.hypot(clickX - circle.x, clickY - circle.y) - circle.radius
             );
-            const isOnStringPlacementZone = distanceFromString <= stringPlacementTolerance;
+            const isOnStringPlacementZone = window.matchMedia('(max-width: 768px)').matches
+                ? Math.hypot(clickX - circle.x, clickY - circle.y) <= (circle.radius + 26)
+                : distanceFromString <= stringPlacementTolerance;
 
             // 选定珠子形状后，只能在虚线手链轨道上的空白位置添加。
             // 如果点击位置已经有珠子，则优先选中/编辑已有珠子，不创建新珠子。
@@ -4462,7 +4616,8 @@ Peace Love Unity Respect ❤ - Nev</p>
                 // 画布左侧的旋转区域保留原来的整圈旋转功能；该区域不参与框选。
                 // 其他空白区域支持拖拽框选。简单点击空白区域则取消当前选择。
                 const isWholeBraceletRotateZone = clickX < circle.x - circle.radius;
-                if (isWholeBraceletRotateZone) {
+                const isMobileBlankRotate = window.matchMedia('(max-width: 768px)').matches;
+                if (isWholeBraceletRotateZone || isMobileBlankRotate) {
                     saveState();
                     const startMouseAngle = Math.atan2(clickY - circle.y, clickX - circle.x);
                     const initialAngles = beadsOnString.map(b => ({ id: b.id, angle: b.angle }));
@@ -4909,71 +5064,176 @@ Peace Love Unity Respect ❤ - Nev</p>
         });
     
 
-        /* Mobile controls: the existing desktop controls remain intact. */
-        (function initResponsiveMobileUI() {
-            const backdrop = document.createElement('div');
-            backdrop.id = 'mobileBackdrop';
-            document.body.appendChild(backdrop);
+        /* Mobile V2 controls. Desktop layout above remains unchanged. */
+        (function initMobileV2() {
+            const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
+            const sidebar = document.getElementById('sidebar');
+            const beadSection = document.getElementById('mobileBeadSection');
+            const attrSection = document.getElementById('mobileAttrSection');
+            const charmSection = document.getElementById('mobileCharmSection');
+            const mobileColorDot = document.getElementById('mobileColorDot');
+            const mobileWelcomeText = document.getElementById('mobileWelcomeText');
+            const welcomeToggle = document.getElementById('mobileWelcomeToggle');
+            const welcomePanel = document.getElementById('mobileWelcomePanel');
+            const infoPanel = document.getElementById('mobileInfoPanel');
+            const infoCounts = document.getElementById('mobileInfoCounts');
+            const toolbar = document.getElementById('mobileToolbar');
+            const backdrop = document.getElementById('mobilePanelBackdrop');
 
-            const bar = document.createElement('div');
-            bar.id = 'mobileActionBar';
-            bar.innerHTML = `
-                <button type="button" id="mobileToolsBtn" class="mobile-primary">
-                    <span class="mobile-action-icon">☰</span><span id="mobileToolsTxt">工具</span>
-                </button>
-                <button type="button" id="mobileUndoBtn">
-                    <span class="mobile-action-icon">↶</span><span id="mobileUndoTxt">撤回</span>
-                </button>
-                <button type="button" id="mobileSaveBtn">
-                    <span class="mobile-action-icon">💾</span><span id="mobileSaveTxt">保存</span>
-                </button>
-                <button type="button" id="mobileExportBtn" class="mobile-export">
-                    <span class="mobile-action-icon">↓</span><span id="mobileExportTxt">导出</span>
-                </button>`;
-            document.body.appendChild(bar);
+            function closeSheets() {
+                document.body.classList.remove('mobile-tools-open');
+                toolbar.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+            }
+            function openSection(section, button) {
+                if (!isMobile()) return;
+                infoPanel.classList.remove('open');
+                document.body.classList.add('mobile-tools-open');
+                toolbar.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                button.classList.add('active');
+                requestAnimationFrame(() => {
+                    if (section) section.scrollIntoView({behavior:'smooth', block:'start'});
+                });
+            }
+            function syncColorDot() {
+                const input = document.getElementById('ponyColor');
+                if (input && mobileColorDot) mobileColorDot.style.background = input.value;
+            }
 
-            const setToolsOpen = (open) => {
-                document.body.classList.toggle('mobile-tools-open', !!open);
-            };
-
-            document.getElementById('mobileToolsBtn').addEventListener('click', () => {
-                setToolsOpen(!document.body.classList.contains('mobile-tools-open'));
+            document.getElementById('mobileBgBtn').addEventListener('click', () => document.getElementById('bgToggleBtn')?.click());
+            document.getElementById('mobileBeadBtn').addEventListener('click', (e) => openSection(beadSection, e.currentTarget));
+            document.getElementById('mobileColorBtn').addEventListener('click', (e) => {
+                openSection(beadSection, e.currentTarget);
+                requestAnimationFrame(() => document.getElementById('ponyColor')?.scrollIntoView({behavior:'smooth', block:'center'}));
             });
-            backdrop.addEventListener('pointerdown', () => setToolsOpen(false));
+            document.getElementById('mobileCharmBtn').addEventListener('click', (e) => openSection(charmSection, e.currentTarget));
+            document.getElementById('mobileInfoBtn').addEventListener('click', (e) => {
+                closeSheets();
+                recentCountMode = true;
+                renderBeadCounts();
+                infoCounts.innerHTML = beadCountsEl.innerHTML || `<div style="color:#777;font-size:.85rem;">${currentLang === 'ZH' ? '目前没有珠子。' : 'No beads yet.'}</div>`;
+                infoPanel.classList.add('open');
+                e.currentTarget.classList.add('active');
+            });
+            backdrop.addEventListener('pointerdown', closeSheets);
+            infoPanel.addEventListener('pointerdown', e => e.stopPropagation());
 
-            document.getElementById('mobileUndoBtn').addEventListener('click', () => {
-                if (typeof undo === 'function') undo();
+            welcomeToggle.addEventListener('click', () => {
+                const open = !welcomePanel.classList.contains('open');
+                welcomePanel.classList.toggle('open', open);
+                welcomeToggle.setAttribute('aria-expanded', String(open));
+                document.getElementById('mobileWelcomeChevron').textContent = open ? '▲' : '▼';
+            });
+            function syncWelcome() {
+                const desc = document.getElementById('txtWelcomeDesc');
+                if (desc) mobileWelcomeText.textContent = (currentLang === 'ZH' ? 'WELCOME!\n' : 'WELCOME!\n') + desc.textContent;
+            }
+            syncWelcome();
+
+            // Make the selected color visible in the toolbar.
+            document.getElementById('ponyColor')?.addEventListener('input', syncColorDot);
+            syncColorDot();
+            const recentFloat = document.getElementById('recentColorsFloat');
+            // IMPORTANT: relocate the recent-colors UI only on mobile.  The desktop
+            // sidebar keeps its original DOM position and behavior untouched.
+            if (isMobile() && recentFloat && beadSection) {
+                beadSection.appendChild(recentFloat);
+                recentFloat.classList.add('mobile-recent-colors');
+            }
+
+            // Mobile tray: tapping it with a selected bead sends that bead to the tray.
+            document.getElementById('sideTray').addEventListener('click', (e) => {
+                if (!isMobile() || e.target.closest('.tray-bead-item')) return;
+                if (selectedBeadIds.size !== 1) return;
+                const id = Array.from(selectedBeadIds)[0];
+                const bead = beadsOnString.find(b => b.id === id);
+                if (!bead) return;
+                saveState();
+                const { id:_, angle, x, y, ...trayBead } = bead;
+                sideTrayBeads.push(trayBead);
+                beadsOnString = beadsOnString.filter(b => b.id !== id);
+                selectedBeadIds.clear();
+                renderSideTray();
+                updateSelectionUI();
+                autoSaveLastDesign();
             });
 
-            document.getElementById('mobileSaveBtn').addEventListener('click', () => {
-                const saveBtn = document.getElementById('saveTabBtn');
-                if (saveBtn) saveBtn.click();
+            // Hide reference UI and dashed guides on mobile.
+            if (isMobile()) {
+                showGuideLines = false;
+                toggleGuideOff?.classList.add('active');
+                toggleGuideOn?.classList.remove('active');
+                drawScene();
+            }
+
+            // Mobile save: open the preview immediately, then let the user choose one of six watermark positions.
+            const previewOverlay = document.getElementById('watermarkPreviewOverlay');
+            const previewImg = document.getElementById('watermarkPreviewImg');
+            const previewModal = document.getElementById('watermarkPreviewModal');
+            let wmChoices = document.getElementById('mobileWatermarkChoices');
+            if (!wmChoices) {
+                wmChoices = document.createElement('div');
+                wmChoices.id = 'mobileWatermarkChoices';
+                const positions = [
+                    ['top-left','左上'],['top-center','中上'],['top-right','右上'],
+                    ['bottom-left','左下'],['bottom-center','中下'],['bottom-right','右下']
+                ];
+                positions.forEach(([pos,label]) => {
+                    const b=document.createElement('button'); b.type='button'; b.dataset.pos=pos; b.textContent=label; wmChoices.appendChild(b);
+                });
+                const hint=document.createElement('div'); hint.id='mobileWatermarkHint'; hint.textContent='长按预览图即可保存图片';
+                previewModal.insertBefore(wmChoices, previewModal.querySelector('.wm-actions'));
+                previewModal.insertBefore(hint, previewModal.querySelector('.wm-actions'));
+            }
+            const wmHint = document.getElementById('mobileWatermarkHint');
+            function updateWmChoiceLabels(){
+                const zh=currentLang==='ZH';
+                const labels=zh?['左上','中上','右上','左下','中下','右下']:['Top Left','Top Center','Top Right','Bottom Left','Bottom Center','Bottom Right'];
+                wmChoices.querySelectorAll('button').forEach((b,i)=>b.textContent=labels[i]);
+                wmHint.textContent=zh?'长按预览图即可保存图片':'Long-press the preview image to save it';
+            }
+            async function renderMobileWatermark(pos) {
+                selectedWatermarkPos = pos;
+                wmChoices.querySelectorAll('button').forEach(b=>b.classList.toggle('active', b.dataset.pos===pos));
+                try { await document.fonts.load("17px 'Kirang Haerang'"); } catch(e) {}
+                drawScene(true);
+                drawWatermark(selectedWatermarkPos, selectedWatermarkColor);
+                pendingExportDataUrl = canvas.toDataURL('image/png');
+                drawScene(false);
+                previewImg.src = pendingExportDataUrl;
+            }
+            wmChoices.addEventListener('click', e => {
+                const b=e.target.closest('button'); if (!b) return;
+                renderMobileWatermark(b.dataset.pos);
             });
+            function openMobileSave() {
+                if (!isMobile()) return;
+                closeSheets();
+                selectedWatermarkColor='#1a1a1a';
+                updateWmChoiceLabels();
+                renderMobileWatermark(selectedWatermarkPos);
+                document.getElementById('watermarkModalOverlay').style.display='none';
+                previewOverlay.style.display='flex';
+            }
+            document.getElementById('saveTabBtn').addEventListener('click', e => {
+                if (isMobile()) { e.stopImmediatePropagation(); openMobileSave(); }
+            }, true);
 
-            document.getElementById('mobileExportBtn').addEventListener('click', () => {
-                const exportBtn = document.getElementById('exportBtn');
-                if (exportBtn) exportBtn.click();
-            });
+            // Also make the mobile canvas behave like a direct rotation surface: blank drag rotates the bracelet anywhere.
+            window.addEventListener('resize', () => { if (isMobile()) { showGuideLines=false; drawScene(); } });
 
-            const updateMobileLabels = () => {
-                const zh = (typeof currentLang !== 'undefined' && currentLang === 'ZH');
-                document.getElementById('mobileToolsTxt').textContent = zh ? '工具' : 'Tools';
-                document.getElementById('mobileUndoTxt').textContent = zh ? '撤回' : 'Undo';
-                document.getElementById('mobileSaveTxt').textContent = zh ? '保存' : 'Save';
-                document.getElementById('mobileExportTxt').textContent = zh ? '导出' : 'Export';
-            };
-            document.getElementById('langZH')?.addEventListener('click', updateMobileLabels);
-            document.getElementById('langENG')?.addEventListener('click', updateMobileLabels);
-            updateMobileLabels();
-
-            // Prevent the browser from interpreting long-presses as text selection
-            // while using the mobile action bar.
-            bar.addEventListener('contextmenu', e => e.preventDefault());
-
-            // Escape closes the mobile sheet when a hardware keyboard is present.
-            window.addEventListener('keydown', e => {
-                if (e.key === 'Escape') setToolsOpen(false);
-            });
+            // Keep desktop language switching reflected in the mobile welcome copy.
+            document.getElementById('langZH')?.addEventListener('click', () => setTimeout(syncWelcome, 0));
+            document.getElementById('langENG')?.addEventListener('click', () => setTimeout(syncWelcome, 0));
+            document.getElementById('mobileLangZH')?.addEventListener('click', () => document.getElementById('langZH')?.click());
+            document.getElementById('mobileLangENG')?.addEventListener('click', () => document.getElementById('langENG')?.click());
+            function syncMobileLang() {
+                const zh = currentLang === 'ZH';
+                document.getElementById('mobileLangZH')?.classList.toggle('active', zh);
+                document.getElementById('mobileLangENG')?.classList.toggle('active', !zh);
+            }
+            document.getElementById('langZH')?.addEventListener('click', () => setTimeout(syncMobileLang, 0));
+            document.getElementById('langENG')?.addEventListener('click', () => setTimeout(syncMobileLang, 0));
+            syncMobileLang();
         })();
 </script>
 </body>
