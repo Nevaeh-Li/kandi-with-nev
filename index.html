@@ -5837,5 +5837,190 @@ Peace Love Unity Respect ❤ - Nev</p>
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{mobileClean();syncWelcome();});else{mobileClean();syncWelcome();}
 })();
 </script>
+
+<!-- Final mobile corrections: color sheet, reference image, letter input, charm color, welcome/header polish -->
+<style id="mobile-final-request-fixes-css">
+@media (max-width:768px){
+  /* Header: smaller social text and half the title/social gap. */
+  header .header-subtext{font-size:.85rem!important;bottom:19px!important;line-height:1!important;}
+  header .main-header-title{top:8px!important;white-space:nowrap!important;word-break:keep-all!important;}
+
+  /* The mobile color sheet contains ONLY current color + recent colors. */
+  #mobileColorPanel{display:none!important;}
+  #mobileColorPanel.open{display:block!important;}
+  #mobileColorControls{display:flex!important;flex-direction:column!important;gap:8px!important;}
+  #mobileCurrentColorRow{display:flex!important;align-items:center!important;justify-content:center!important;padding:8px 0 12px!important;}
+  #mobileCurrentColorDisplay{position:relative!important;width:54px!important;height:54px!important;border-radius:50%!important;border:2px solid rgba(0,0,0,.16)!important;box-shadow:inset 0 1px 4px rgba(255,255,255,.55),0 2px 8px rgba(0,0,0,.12)!important;overflow:hidden!important;}
+  #mobileCurrentColorInput{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;cursor:pointer!important;}
+  #mobileRecentLabel{display:block!important;text-align:left!important;font-size:.8rem!important;font-weight:800!important;color:#666!important;margin:0 0 5px!important;}
+  #mobileRecentColors{display:flex!important;flex-wrap:wrap!important;gap:8px!important;min-height:30px!important;}
+  #mobileRecentColors button{display:block!important;width:30px!important;height:30px!important;border-radius:50%!important;border:1px solid rgba(0,0,0,.14)!important;padding:0!important;}
+  #mobileColorControls > :not(#mobileCurrentColorRow):not(#mobileRecentLabel):not(#mobileRecentColors){display:none!important;}
+
+  /* Bead sheet: library only, plus a single-letter input only when a letter bead is selected. */
+  #mobileBeadSection .control-row,#mobileBeadSection #mobileBeadSizeWrap,#mobileBeadSection #beadLevelSlider,#mobileBeadSection #beadLevelTicks,
+  #mobileBeadSection #letterStyleRow{display:none!important;}
+  #mobileBeadSection #letterRow.letter-mobile-visible{display:flex!important;align-items:center!important;gap:8px!important;margin-top:10px!important;}
+  #mobileBeadSection #letterRow.letter-mobile-visible span{font-size:.8rem!important;font-weight:700!important;}
+  #mobileBeadSection #letterRow.letter-mobile-visible #letterInput{display:block!important;flex:1!important;min-width:0!important;height:36px!important;border:1px solid #ddd!important;border-radius:8px!important;padding:0 10px!important;font-size:1rem!important;text-align:center!important;}
+
+  /* Charm sheet stays compact; custom color row is inserted only for cross/peace. */
+  #mobileCharmSection{max-height:calc(66dvh - 12px)!important;overflow:auto!important;padding-bottom:4px!important;}
+  #mobileCharmSection .mobile-charm-color-row{display:none;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid #eee;}
+  #mobileCharmSection .mobile-charm-color-row.visible{display:flex!important;}
+  #mobileCharmSection .mobile-charm-color-row input{width:42px;height:34px;padding:0;border:1px solid #ddd;border-radius:8px;background:#fff;}
+
+  /* Center reference square and image button. */
+  #mobileReferenceImageBtn{top:8px!important;left:8px!important;right:auto!important;}
+
+  /* Welcome toggle and panel are visually one connected sheet and always above mobile UI. */
+  #mobileWelcomeToggle{z-index:99999!important;}
+  #mobileWelcomePanel{z-index:99998!important;top:calc(var(--header-height) + 34px)!important;border-radius:0 14px 14px 14px!important;border-top-left-radius:0!important;margin:0!important;}
+  #mobileWelcomeToggle[aria-expanded="true"]{border-radius:0 0 0 0!important;box-shadow:none!important;border-bottom-color:transparent!important;}
+}
+</style>
+
+<script id="mobile-final-request-fixes-js">
+(function(){
+  const mobile=()=>window.matchMedia('(max-width:768px)').matches;
+  const $=id=>document.getElementById(id);
+  if(!mobile()) return;
+
+  /* --- Color panel: rebuild every time so it can never be blank. --- */
+  function buildColorPanel(){
+    const controls=$('mobileColorControls');
+    if(!controls) return;
+    controls.innerHTML='';
+    const row=document.createElement('div'); row.id='mobileCurrentColorRow';
+    const display=document.createElement('div'); display.id='mobileCurrentColorDisplay';
+    const input=document.createElement('input'); input.type='color'; input.id='mobileCurrentColorInput'; input.value=($('ponyColor')?.value||'#ff4646');
+    display.style.background=input.value; display.appendChild(input); row.appendChild(display); controls.appendChild(row);
+    const label=document.createElement('div'); label.id='mobileRecentLabel'; label.textContent=(typeof currentLang!=='undefined'&&currentLang==='ENG')?'Recent colors':'最近颜色'; controls.appendChild(label);
+    const wrap=document.createElement('div'); wrap.id='mobileRecentColors'; controls.appendChild(wrap);
+    const getRecent=()=> (typeof recentColors!=='undefined'?recentColors:JSON.parse(localStorage.getItem('kandi_recent_colors')||'[]')).slice(0,8);
+    function setColor(v){
+      if($('ponyColor')){$('ponyColor').value=v;$('ponyColor').dispatchEvent(new Event('input',{bubbles:true}));}
+      display.style.background=v; input.value=v;
+      try{if(typeof addRecentColor==='function')addRecentColor(v);}catch(_){ }
+    }
+    input.addEventListener('input',()=>setColor(input.value));
+    getRecent().forEach(hex=>{const b=document.createElement('button');b.type='button';b.title=hex;b.style.background=hex;b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setColor(hex);});wrap.appendChild(b);});
+  }
+
+  /* --- Letter bead: show one compact input under the library only for letter types. --- */
+  const beadSection=$('mobileBeadSection'), letterRow=$('letterRow'), letterInput=$('letterInput');
+  function syncLetterRow(type){
+    if(!letterRow)return;
+    const show=type==='circle-letter'||type==='square-letter';
+    letterRow.classList.toggle('letter-mobile-visible',show);
+    if(show && letterInput) letterInput.value=(letterInput.value||'A').slice(0,1);
+  }
+  beadSection?.querySelectorAll('.draggable-bead').forEach(el=>{
+    el.addEventListener('pointerdown',()=>{if(mobile())syncLetterRow(el.dataset.type);},true);
+  });
+  letterInput?.addEventListener('input',()=>{
+    if(!mobile())return;
+    letterInput.value=Array.from(letterInput.value||'A')[0]||'A';
+    try{applyControlChangesToSelected('letter');}catch(_){ }
+    try{updatePreviewIcons($('ponyColor')?.value||'#ff4646',letterInput.value);}catch(_){ }
+  });
+
+  /* --- Charm custom color: only cross and peace expose it. --- */
+  const charmSection=$('mobileCharmSection');
+  let charmColorRow=$('mobileCharmColorRow');
+  if(!charmColorRow && charmSection){
+    charmColorRow=document.createElement('div'); charmColorRow.id='mobileCharmColorRow'; charmColorRow.className='mobile-charm-color-row';
+    charmColorRow.innerHTML='<span id="mobileCharmColorLabel">挂件颜色</span><input type="color" id="mobileCharmColorInput" value="#000000">';
+    charmSection.appendChild(charmColorRow);
+  }
+  let mobilePendingCharmRef=null;
+  const charmColorInput=$('mobileCharmColorInput');
+  function syncCharmColor(){
+    if(!mobilePendingCharmRef||!charmColorInput)return;
+    if(mobilePendingCharmRef.charmKind==='cross'||mobilePendingCharmRef.charmKind==='peace'){
+      mobilePendingCharmRef.mobileColor=charmColorInput.value;
+      mobilePendingCharmRef.defaultColor=charmColorInput.value;
+    }
+  }
+  charmSection?.addEventListener('pointerdown',e=>{
+    const thumb=e.target.closest?.('.charm-thumb'); if(!thumb||!mobile())return;
+    setTimeout(()=>{
+      try{
+        const id=thumb.getAttribute('data-charm-id');
+        mobilePendingCharmRef=(typeof charmGalleryList!=='undefined')?charmGalleryList.find(c=>String(c.id)===String(id)):null;
+        const kind=mobilePendingCharmRef?.charmKind;
+        const show=kind==='cross'||kind==='peace';
+        charmColorRow?.classList.toggle('visible',show);
+        if(show&&charmColorInput)charmColorInput.value=mobilePendingCharmRef.mobileColor||mobilePendingCharmRef.defaultColor||'#000000';
+        if(charmColorInput)charmColorInput.oninput=syncCharmColor;
+      }catch(_){ }
+    },0);
+  },true);
+  charmColorInput?.addEventListener('input',syncCharmColor);
+
+  /* --- Existing-bead context menu: delete immediately hides it. --- */
+  $('menuDeleteBtn')?.addEventListener('click',()=>{
+    if(mobile())setTimeout(()=>{$('beadContextMenu')?.style.setProperty('display','none','important');},0);
+  },true);
+
+  /* --- Center square: first tap opens the picker; subsequent taps open replace/delete modal. --- */
+  const canvas=$('stringCanvas');
+  function centerBoxAt(x,y){
+    const c=(typeof circle!=='undefined'?circle:null);if(!c)return false;const size=c.radius*1.1*(typeof imageScale!=='undefined'?imageScale:1);
+    return x>=c.x-size/2&&x<=c.x+size/2&&y>=c.y-size/2&&y<=c.y+size/2;
+  }
+  canvas?.addEventListener('pointerdown',e=>{
+    if(!mobile())return;
+    const r=canvas.getBoundingClientRect(),sf=canvas.width/r.width,x=(e.clientX-r.left)*sf,y=(e.clientY-r.top)*sf;
+    if(centerBoxAt(x,y) && !$('mobileCharmSection')?.querySelector('.charm-thumb.mobile-selected')){
+      e.preventDefault();e.stopImmediatePropagation();
+      if(typeof centerImage!=='undefined' && centerImage){
+        $('mobileCenterImageModal')?.classList.add('open');$('mobileCenterImageModal')?.setAttribute('aria-hidden','false');
+      }else $('centerImageInput')?.click();
+    }
+  },true);
+
+  /* --- Keep welcome copy free of a duplicate WELCOME! and refresh after language changes. --- */
+  function syncWelcome(){const d=$('txtWelcomeDesc'),t=$('mobileWelcomeText');if(d&&t)t.textContent=d.textContent.replace(/^\s*WELCOME!\s*/i,'').trim();}
+  syncWelcome();
+
+  /* --- Initial color panel state and updates. --- */
+  buildColorPanel();
+  $('ponyColor')?.addEventListener('input',()=>{
+    const d=$('mobileCurrentColorDisplay'); if(d)d.style.background=$('ponyColor').value;
+  });
+  window.__kandiMobileBuildColorPanel=buildColorPanel;
+
+  /* Final toolbar routing: each button opens only its own compact sheet and toggles closed. */
+  document.addEventListener('click',function(e){
+    if(!mobile())return;
+    const btn=e.target.closest?.('#mobileBeadBtn,#mobileColorBtn,#mobileCharmBtn,#mobileInfoBtn');
+    if(!btn)return;
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    const toolbar=$('mobileToolbar');
+    const was=btn.classList.contains('active');
+    document.body.classList.remove('mobile-tools-open','mobile-color-only');
+    $('mobileBeadSection')?.classList.remove('mobile-active');
+    $('mobileCharmSection')?.classList.remove('mobile-active');
+    $('mobileColorPanel')?.classList.remove('open');
+    $('mobileInfoPanel')?.classList.remove('open');
+    toolbar?.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+    if(was)return;
+    document.body.classList.add('mobile-tools-open');btn.classList.add('active');
+    if(btn.id==='mobileBeadBtn'){
+      $('mobileBeadSection')?.classList.add('mobile-active');
+      const t=$('mobileBeadSection')?.querySelector('.section-title');if(t)t.textContent=(typeof currentLang!=='undefined'&&currentLang==='ENG')?'Bead Library':'珠子库';
+    } else if(btn.id==='mobileColorBtn'){
+      buildColorPanel();$('mobileColorPanel')?.classList.add('open');document.body.classList.add('mobile-color-only');
+    } else if(btn.id==='mobileCharmBtn'){
+      $('mobileCharmSection')?.classList.add('mobile-active');
+    } else {
+      try{if(typeof recentCountMode!=='undefined')recentCountMode=true;if(typeof renderBeadCounts==='function')renderBeadCounts();const dst=$('mobileInfoCounts'),src=$('beadCounts');if(dst)dst.innerHTML=src?.innerHTML||'';}catch(_){}
+      $('mobileInfoPanel')?.classList.add('open');
+    }
+  },true);
+})();
+</script>
+
 </body>
 </html>
