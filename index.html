@@ -6,7 +6,7 @@
     <title>KANDI WITH NEV - Designer V9.9</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barriecito&family=Fredoka:wght@600;700&family=Kirang+Haerang&family=Rampart+One&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barriecito&family=Fredoka:wght@600;700&family=Huninn&family=Kirang+Haerang&family=Nunito:wght@700;800;900&family=Rampart+One&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-color: #f7f4ef;
@@ -650,8 +650,13 @@
         .bead-count-preview { width:32px; height:32px; display:flex; align-items:center; justify-content:center; flex:0 0 32px; background:transparent !important; border:0 !important; outline:0 !important; box-shadow:none !important; }
         .bead-count-preview canvas { width:32px; height:32px; display:block; background:transparent !important; border:0 !important; outline:0 !important; box-shadow:none !important; }
         .bead-count-number { font-weight:800; min-width:18px; text-align:right; color:#333; }
+        .bead-count-section { padding: 2px 0 6px; }
+        .bead-count-section + .bead-count-section { border-top: 1px solid #eee; margin-top: 4px; padding-top: 7px; }
+        .bead-count-section-title { display:flex; align-items:center; justify-content:space-between; gap:8px; padding: 3px 2px 4px; font-size:0.72rem; font-weight:400; color:#555; }
+        .bead-count-section-title strong { min-width:18px; text-align:right; color:#333; font-size:0.75rem; font-weight:400; }
 
-        #sidePlate {
+
+        #sideTray {
             position: fixed;
             left: 24px;
             top: 50%;
@@ -673,17 +678,17 @@
             transition: border-color 0.15s, background 0.15s;
         }
 
-        #sidePlate.dragging {
+        #sideTray.dragging {
             cursor: grabbing;
             user-select: none;
         }
 
-        #sidePlate.drag-over {
+        #sideTray.drag-over {
             border-color: var(--primary-color);
             background: #eaf3ff;
         }
 
-        #sidePlateLabel {
+        #sideTrayLabel {
             font-size: 0.72rem;
             text-align: center;
             color: #888;
@@ -692,7 +697,7 @@
             white-space: pre-line;
         }
 
-        #sidePlateItems {
+        #sideTrayItems {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
@@ -739,7 +744,7 @@
         }
 
 
-        #sidePlateItems canvas {
+        #sideTrayItems canvas {
             display: block;
             background: transparent !important;
             border: 0 !important;
@@ -748,7 +753,7 @@
             border-radius: 0 !important;
         }
 
-        #sidePlateEmptyHint {
+        #sideTrayEmptyHint {
             font-size: 0.68rem;
             color: #bbb;
             text-align: center;
@@ -777,6 +782,31 @@
             cursor: default;
             max-width: 100%;
             max-height: 100%;
+        }
+
+        #wordInput {
+            min-width: 90px;
+            font-size: 0.8rem;
+            font-weight: normal;
+        }
+        #directLetterEditor {
+            position: fixed;
+            z-index: 1200;
+            display: none;
+            width: 42px;
+            height: 42px;
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+            border: 2px solid #ff7b9c;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.96);
+            color: #000;
+            text-align: center;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            outline: none;
         }
 
         #drag-ghost {
@@ -1182,7 +1212,7 @@
             }
             body.mobile-tools-open #recentColorsFloat { display: block; }
 
-            #sidePlate {
+            #sideTray {
                 left: auto;
                 right: 8px;
                 top: 74px;
@@ -1191,8 +1221,8 @@
                 padding: 8px 6px;
                 border-radius: 12px;
             }
-            #sidePlateLabel { font-size: .62rem; margin-bottom: 6px; }
-            #sidePlateItems { gap: 5px; max-height: calc(28dvh - 48px); }
+            #sideTrayLabel { font-size: .62rem; margin-bottom: 6px; }
+            #sideTrayItems { gap: 5px; max-height: calc(28dvh - 48px); }
 
             #beadContextMenu {
                 z-index: 950;
@@ -1278,7 +1308,10 @@
             .welcome-desc { font-size: .72rem; }
         }
 
-    </style>
+    
+        /* Letter beads use Nunito Bold */
+        #directLetterEditor { font-family: 'Nunito', 'Arial Rounded MT Bold', Arial, sans-serif !important; font-weight: 900 !important; }
+</style>
 <style id="mobile-construction-popup">
 @media (max-width: 768px) {
   #mobileConstructionOverlay {
@@ -1348,7 +1381,7 @@ Peace Love Unity Respect ❤ - Nev</p>
                     <input type="file" id="centerImageInput" class="hidden-input" accept="image/*">
 
                     <div class="control-row">
-                        <span style="font-size: 0.85rem; font-weight: bold;" id="lblGuide">辅助线:</span>
+                        <span style="font-size: 0.85rem; font-weight: bold;" id="lblGuide">页面参考:</span>
                         <div class="toggle-container">
                             <div class="toggle-option active" id="toggleGuideOn">开启</div>
                             <div class="toggle-option" id="toggleGuideOff">关闭</div>
@@ -1422,7 +1455,7 @@ Peace Love Unity Respect ❤ - Nev</p>
                             <svg width="24" height="24" viewBox="0 0 30 30">
                                 <g id="prevCircleGroup">
                                     <circle id="prevCircleBg" cx="15" cy="15" r="12" fill="#ffffff" stroke="#ddd"/>
-                                    <text id="prevCircleTxt" x="15" y="21" font-family="'Fredoka', sans-serif" font-weight="bold" font-size="15" text-anchor="middle" fill="#000">A</text>
+                                    <text id="prevCircleTxt" x="15" y="21" font-family="'Nunito', 'Arial Rounded MT Bold', Arial, sans-serif" font-weight="900" font-size="15" text-anchor="middle" fill="#000">A</text>
                                 </g>
                             </svg>
                             <span class="bead-name-circletxt">圆字母</span>
@@ -1431,7 +1464,7 @@ Peace Love Unity Respect ❤ - Nev</p>
                             <svg width="24" height="24" viewBox="0 0 30 30">
                                 <g id="prevSquareGroup">
                                     <rect id="prevSquareBg" x="4" y="4" width="22" height="22" rx="4" fill="#ffffff" stroke="#ddd"/>
-                                    <text id="prevSquareTxt" x="15" y="21" font-family="'Fredoka', sans-serif" font-weight="bold" font-size="15" text-anchor="middle" fill="#000">A</text>
+                                    <text id="prevSquareTxt" x="15" y="21" font-family="'Nunito', 'Arial Rounded MT Bold', Arial, sans-serif" font-weight="900" font-size="15" text-anchor="middle" fill="#000">A</text>
                                 </g>
                             </svg>
                             <span class="bead-name-squaretxt">方字母</span>
@@ -1441,6 +1474,7 @@ Peace Love Unity Respect ❤ - Nev</p>
                     <div class="control-row letter-only-control" id="letterRow" style="margin-top:10px; display:none;">
                         <span style="font-size: 0.8rem;" id="lblLetter">字母:</span>
                         <input type="text" id="letterInput" maxlength="1" value="A">
+                        <input type="text" id="wordInput" placeholder="整词" autocomplete="off" spellcheck="false" style="display:none; width:110px;">
                     </div>
                     <div class="control-row letter-only-control" id="letterStyleRow" style="display:none;">
                         <span style="font-size: 0.8rem;" id="lblLetterBg">字母背景:</span>
@@ -1476,6 +1510,11 @@ Peace Love Unity Respect ❤ - Nev</p>
                             <span id="charmOffsetVal" style="font-size:0.75rem; color:#888;">70</span>
                         </div>
                         <input type="range" id="charmOffsetSlider" min="20" max="180" value="70">
+                    </div>
+
+                    <div id="charmColorRow" class="control-row" style="margin-top: 8px; display: none; align-items:center; justify-content: space-between;">
+                        <span style="font-size: 0.8rem;" id="lblCharmColor">挂件颜色:</span>
+                        <input type="color" id="charmColorPicker" value="#d4af37">
                     </div>
 
                     <div class="control-row" style="margin-top: 8px; align-items:flex-start; flex-direction:column;">
@@ -1576,10 +1615,11 @@ Peace Love Unity Respect ❤ - Nev</p>
     </div>
 
     <div id="drag-ghost"></div>
+    <input id="directLetterEditor" maxlength="1" aria-label="Edit letter">
 
-    <div id="sidePlate">
-        <div id="sidePlateLabel">小托盘&#10;可以将珠子暂时放在这里</div>
-        <div id="sidePlateItems"></div>
+    <div id="sideTray">
+        <div id="sideTrayLabel">托盘</div>
+        <div id="sideTrayItems"></div>
     </div>
 
     <div id="recentColorsFloat" aria-label="Recent Colors">
@@ -1664,7 +1704,7 @@ Peace Love Unity Respect ❤ - Nev</p>
         let circle = { x: canvas.width / 2, y: canvas.height / 2, radius: 216 };
         let beadsOnString = [];
         let selectedBeadIds = new Set(); 
-        let sidePlateBeads = [];
+        let sideTrayBeads = [];
         let centerImage = null;
         let customBgImage = null;
         
@@ -1674,6 +1714,9 @@ Peace Love Unity Respect ❤ - Nev</p>
         let showStringLine = true;
         let currentLang = 'ZH'; // 默认中文
         let hasUnsavedChanges = false;
+        // 当前被"选中"的空白存档：玩家点击某个空白存档开始新设计后，
+        // 该存档会在保存前一直显示额外的 Save 按钮。
+        let activeEmptySlotId = null;
 
         function confirmDiscardUnsaved() {
             if (!hasUnsavedChanges) return true;
@@ -1696,7 +1739,7 @@ Peace Love Unity Respect ❤ - Nev</p>
                 subTitleHtml: `小红书 @獭类生物Nev | @Nev獭（工作号）`,
                 welcomeDesc: `欢迎来到Nev的Kandi Maker! 这是一个为了方便Kandi社区设计图案所开发的非盈利网站。本站由Nev一人独立运营，目前具备设计kandi的基础功能，未来或许会不定期更新。\n如果你想提出修改建议或支持本站，你可以在小红书 @獭类生物Nev 找到我。本站仅为个人使用。\n希望大家玩得开心！\nPeace Love Unity Respect ❤ - Nev`,
                 canvasBg: "画布背景颜色:",
-                guide: "辅助线:",
+                guide: "页面参考:",
                 toggleOn: "开启",
                 toggleOff: "关闭",
                 stringColor: "绳线颜色:",
@@ -1706,6 +1749,8 @@ Peace Love Unity Respect ❤ - Nev</p>
                 beadLib: "珠子库",
                 colorAlpha: "颜色 & 透明度:",
                 recentColors: "最近颜色:",
+                countCanvas: "画布",
+                countTray: "托盘",
                 letter: "字母:",
                 letterBg: "字母背景:",
                 textColor: "文字色:",
@@ -1726,6 +1771,7 @@ Peace Love Unity Respect ❤ - Nev</p>
                 selectedCount: "已选中 {n} 项",
                 size: "尺寸:",
                 charmOffset: "挂件偏置距离:",
+                charmColorLabel: "挂件颜色:",
                 finish: "质地:",
                 finishGlossy: "Glossy 光滑",
                 finishMatte: "Matte 哑光",
@@ -1746,15 +1792,20 @@ Peace Love Unity Respect ❤ - Nev</p>
                 save: "保存",
                 emptySlot: "空白存档",
                 defaultSlotName: "存档",
+                patternPrefix: "图案",
                 confirmClear: "确认清空设计？",
                 unsavedWarning: "当前设计尚未保存，继续操作将丢失未保存的更改，确定要继续吗？",
                 unsavedLoadTitle: "你还没有保存你的设计呢",
+                unsavedLoadMessage: "当前设计尚未保存，切换到其他存档将丢失未保存的更改。",
+                unsavedNewDesignMessage: "当前设计尚未保存，是否先保存到最上面的空白存档，再开始新的设计？",
                 unsavedGoBack: "回去存档",
                 unsavedContinue: "不管了继续",
+                unsavedSaveProceed: "保存以继续",
+                unsavedCancel: "返回",
                 inputPrompt: "输入字母/字符 (单字):",
                 menuCopy: "📋 复制",
                 menuDelete: "🗑️ 删除",
-                sidePlateLabel: "小托盘\n可以将珠子暂时放在这里",
+                sideTrayLabel: "托盘\n可以将珠子暂时放在这里",
                 wmTitle: "水印设置",
                 wmSub: "导出前设置图片水印",
                 wmPosition: "位置",
@@ -1779,7 +1830,7 @@ Peace Love Unity Respect ❤ - Nev</p>
                 subTitleHtml: `FIND ME ON: <a href="https://www.instagram.com/nevtheotter/" target="_blank" rel="noopener noreferrer" class="header-link">Instagram</a> | <a href="https://ko-fi.com/nevtheotter" target="_blank" rel="noopener noreferrer" class="header-link">Ko-fi</a> | <a href="https://www.nevaehli.com" target="_blank" rel="noopener noreferrer" class="header-link">Portfolio</a>`,
                 welcomeDesc: `Welcome to Nev's Kandi Maker!\nThis is a non-profit website made for the Kandi community to create kandi designs online. This site is run independently by Nev. As of now, the site has everything fundamental for designing your own kandi, but more features may be added in the future.\nIf you'd like to support me or provide feedback, you can find me through the header links :) Note that this site is for personal use only.\nHave fun!\nPeace Love Unity Respect ❤ - Nev`,
                 canvasBg: "Canvas Background:",
-                guide: "Line Assist:",
+                guide: "Reference Assist:",
                 toggleOn: "ON",
                 toggleOff: "OFF",
                 stringColor: "String Color:",
@@ -1789,6 +1840,8 @@ Peace Love Unity Respect ❤ - Nev</p>
                 beadLib: "Beads Inventory",
                 colorAlpha: "Color & Alpha:",
                 recentColors: "Recent Colors:",
+                countCanvas: "Canvas",
+                countTray: "Side Tray",
                 letter: "Letter:",
                 letterBg: "Letter BG:",
                 textColor: "Text Color:",
@@ -1809,6 +1862,7 @@ Peace Love Unity Respect ❤ - Nev</p>
                 selectedCount: "{n} Selected",
                 size: "Size:",
                 charmOffset: "Charm Offset:",
+                charmColorLabel: "Charm Color:",
                 finish: "Finish:",
                 finishGlossy: "Glossy",
                 finishMatte: "Matte",
@@ -1829,15 +1883,20 @@ Peace Love Unity Respect ❤ - Nev</p>
                 save: "Save",
                 emptySlot: "Empty Save",
                 defaultSlotName: "Design ",
+                patternPrefix: "Pattern ",
                 confirmClear: "Clear all?",
                 unsavedWarning: "Your current design hasn't been saved yet. Continuing will discard unsaved changes — are you sure?",
                 unsavedLoadTitle: "You haven't saved your design yet!",
+                unsavedLoadMessage: "Your current design hasn't been saved yet. Switching to another save will discard unsaved changes.",
+                unsavedNewDesignMessage: "Your current design hasn't been saved yet. Save it to the topmost empty slot before starting a new design?",
                 unsavedGoBack: "Go back to save",
                 unsavedContinue: "Continue anyways",
+                unsavedSaveProceed: "Save & Proceed",
+                unsavedCancel: "Cancel",
                 inputPrompt: "Enter letter/character (1 char):",
                 menuCopy: "📋 Duplicate",
                 menuDelete: "🗑️ Delete",
-                sidePlateLabel: "Side Plate\nDrop beads here to use them later",
+                sideTrayLabel: "Side Tray\nDrop beads here to use them later",
                 wmTitle: "Watermark Settings",
                 wmSub: "Set your image watermark before exporting",
                 wmPosition: "Position",
@@ -1905,6 +1964,7 @@ Peace Love Unity Respect ❤ - Nev</p>
             document.getElementById('lblAttrEdit').textContent = t.attrEdit;
             document.getElementById('lblSize').textContent = t.size;
             document.getElementById('lblCharmOffset').textContent = t.charmOffset;
+            document.getElementById('lblCharmColor').textContent = t.charmColorLabel;
             document.getElementById('lblFinish').textContent = t.finish;
 
             document.getElementById('lblFinishGlossy').textContent = t.finishGlossy;
@@ -1944,10 +2004,13 @@ Peace Love Unity Respect ❤ - Nev</p>
             document.getElementById('watermarkPreviewBackBtn').textContent = t.wmBack;
             document.getElementById('watermarkPreviewDownloadBtn').textContent = t.wmDownload;
 
-            document.getElementById('sidePlateLabel').textContent = t.sidePlateLabel;
+            const sideTrayLabelEl = document.getElementById('sideTrayLabel');
+            const sideTrayParts = t.sideTrayLabel.split('\n');
+            sideTrayLabelEl.innerHTML = `<strong>${sideTrayParts[0]}</strong>${sideTrayParts[1] ? `<br>${sideTrayParts.slice(1).join('<br>')}` : ''}`;
 
             updateSelectionUI();
             renderSlotsUI();
+            if (typeof setUnsavedModalTexts === 'function') setUnsavedModalTexts();
             drawScene();
         }
 
@@ -1963,6 +2026,8 @@ Peace Love Unity Respect ❤ - Nev</p>
         const charmOffsetRow = document.getElementById('charmOffsetRow');
         const charmOffsetSlider = document.getElementById('charmOffsetSlider');
         const charmOffsetVal = document.getElementById('charmOffsetVal');
+        const charmColorRow = document.getElementById('charmColorRow');
+        const charmColorPicker = document.getElementById('charmColorPicker');
 
         const stringColorInput = document.getElementById('stringColor');
         const toggleStringOn = document.getElementById('toggleStringOn');
@@ -2050,24 +2115,185 @@ Peace Love Unity Respect ❤ - Nev</p>
         });
 
         const unsavedLoadModalOverlay = document.getElementById('unsavedLoadModalOverlay');
+        const unsavedLoadTitleEl = document.getElementById('unsavedLoadTitle');
+        const unsavedLoadMessageEl = document.getElementById('unsavedLoadMessage');
         const unsavedGoBackBtn = document.getElementById('unsavedGoBackBtn');
         const unsavedContinueBtn = document.getElementById('unsavedContinueBtn');
         let unsavedLoadResolve = null;
+        // 'loadOther'：切换到另一个已保存存档时的提示；'newDesign'：点击空白存档开始新设计时的提示。
+        let unsavedModalMode = 'loadOther';
+
+        function setUnsavedModalTexts() {
+            const t = i18n[currentLang];
+            unsavedLoadTitleEl.textContent = t.unsavedLoadTitle;
+            if (unsavedModalMode === 'newDesign') {
+                unsavedLoadMessageEl.textContent = t.unsavedNewDesignMessage;
+                unsavedGoBackBtn.textContent = t.unsavedCancel;
+                unsavedContinueBtn.textContent = t.unsavedSaveProceed;
+            } else {
+                unsavedLoadMessageEl.textContent = t.unsavedLoadMessage;
+                unsavedGoBackBtn.textContent = t.unsavedGoBack;
+                unsavedContinueBtn.textContent = t.unsavedContinue;
+            }
+        }
 
         function confirmBeforeLoadingSavedDesign() {
             if (!hasUnsavedChanges) return Promise.resolve(true);
+            unsavedModalMode = 'loadOther';
+            setUnsavedModalTexts();
             unsavedLoadModalOverlay.style.display = 'flex';
             return new Promise(resolve => { unsavedLoadResolve = resolve; });
         }
+
+        // 点击空白存档开始新设计时调用：已保存则直接放行(resolve 'proceed')，
+        // 否则弹出 Save & Proceed / Cancel 弹窗，返回 'save' 或 'cancel'。
+        function confirmBeforeNewDesign() {
+            if (!hasUnsavedChanges) return Promise.resolve('proceed');
+            unsavedModalMode = 'newDesign';
+            setUnsavedModalTexts();
+            unsavedLoadModalOverlay.style.display = 'flex';
+            return new Promise(resolve => { unsavedLoadResolve = resolve; });
+        }
+
         unsavedGoBackBtn.addEventListener('click', () => {
             unsavedLoadModalOverlay.style.display = 'none';
-            if (unsavedLoadResolve) { unsavedLoadResolve(false); unsavedLoadResolve = null; }
-            saveDropdown.classList.add('open');
+            if (unsavedLoadResolve) {
+                unsavedLoadResolve(unsavedModalMode === 'newDesign' ? 'cancel' : false);
+                unsavedLoadResolve = null;
+            }
+            if (unsavedModalMode === 'loadOther') saveDropdown.classList.add('open');
         });
         unsavedContinueBtn.addEventListener('click', () => {
             unsavedLoadModalOverlay.style.display = 'none';
-            if (unsavedLoadResolve) { unsavedLoadResolve(true); unsavedLoadResolve = null; }
+            if (unsavedLoadResolve) {
+                unsavedLoadResolve(unsavedModalMode === 'newDesign' ? 'save' : true);
+                unsavedLoadResolve = null;
+            }
         });
+        setUnsavedModalTexts();
+
+        // 转义字符串中的正则特殊字符，用于按前缀匹配存档名。
+        function escapeRegExp(str) {
+            return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        // 根据现有以【图案/Pattern】开头的存档数量，计算下一个默认名称，例如“图案1”“图案2”。
+        function computeNextPatternName() {
+            const t = i18n[currentLang];
+            const prefix = t.patternPrefix;
+            const re = new RegExp('^' + escapeRegExp(prefix) + '(\\d+)$');
+            let maxNum = 0;
+            slotsData.forEach(s => {
+                const m = (s.customName || '').match(re);
+                if (m) {
+                    const n = parseInt(m[1], 10);
+                    if (!isNaN(n) && n > maxNum) maxNum = n;
+                }
+            });
+            return `${prefix}${maxNum + 1}`;
+        }
+
+        // 清空画布，开启一个全新的空白设计（不涉及存档读写）。
+        function startNewBlankDesign() {
+            saveState();
+            beadsOnString = [];
+            sideTrayBeads = [];
+            selectedBeadIds.clear();
+            centerImage = null;
+            customBgImage = null;
+            bgToggleBtn.innerHTML = uploadIconSvg;
+            bgToggleBtn.classList.remove('danger');
+            selectionBox = null;
+            if (typeof sideTrayPosition !== 'undefined') {
+                sideTrayPosition = null;
+                positionSideTrayDefault();
+            }
+            renderSideTray();
+            updateSelectionUI();
+            drawScene();
+            autoSaveLastDesign();
+            hasUnsavedChanges = false;
+        }
+
+        // 进入存档名称的行内编辑状态。
+        // opts.autoDefault: 保存后自动触发的重命名——文本预填并全选占位符，方便玩家直接输入；
+        //   若玩家未修改直接失焦，则按“图案N”规则自动命名。
+        function startRenameEdit(slot, slotInfo, slotNameSpan, opts = {}) {
+            const t = i18n[currentLang];
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'slot-name-input';
+            input.value = opts.autoDefault ? t.emptySlot : (slot.customName || slotNameSpan.textContent);
+            slotInfo.replaceChild(input, slotNameSpan);
+            input.focus();
+            input.select();
+
+            let finished = false;
+            const finishEdit = () => {
+                if (finished) return;
+                finished = true;
+                const val = input.value.trim();
+                if (opts.autoDefault) {
+                    slot.customName = (!val || val === t.emptySlot) ? computeNextPatternName() : val;
+                } else if (val) {
+                    slot.customName = val;
+                }
+                localStorage.setItem('kandi_slots_data', JSON.stringify(slotsData));
+                renderSlotsUI();
+            };
+
+            input.addEventListener('blur', finishEdit);
+            input.addEventListener('keydown', (ev) => {
+                if (ev.key === 'Enter') { ev.preventDefault(); input.blur(); }
+            });
+        }
+
+        // 存档完成后，自动定位到该存档并进入重命名状态（高亮占位名，鼓励玩家输入）。
+        function triggerRenameForSlot(id) {
+            const el = slotList.querySelector(`.slot-item[data-slot-id="${id}"]`);
+            const slot = slotsData.find(s => s.id === id);
+            if (!el || !slot) return;
+            const slotInfo = el.querySelector('.slot-info');
+            const slotNameSpan = el.querySelector('.slot-name');
+            if (slotInfo && slotNameSpan) startRenameEdit(slot, slotInfo, slotNameSpan, { autoDefault: true });
+        }
+
+        // 保存当前设计到某个存档（可来自空白存档的 Save 按钮，也可来自已有存档的覆盖按钮）。
+        function saveCurrentDesignToSlot(slot, { renameAfter = false } = {}) {
+            const wasEmpty = !slot.data;
+            slot.data = serializeCurrentDesign();
+            slot.updatedAt = new Date().toISOString();
+            hasUnsavedChanges = false;
+            if (wasEmpty && activeEmptySlotId === slot.id) activeEmptySlotId = null;
+            localStorage.setItem('kandi_slots_data', JSON.stringify(slotsData));
+            renderSlotsUI();
+            if (renameAfter && wasEmpty) triggerRenameForSlot(slot.id);
+        }
+
+        // 点击空白存档：已保存则直接切换到新的空白画布；未保存则弹出 Save & Proceed / Cancel 弹窗。
+        async function handleEmptySlotClick(slot) {
+            const choice = await confirmBeforeNewDesign();
+            if (choice === 'cancel') {
+                saveDropdown.classList.remove('open'); // 返回画布，不保存、不新建
+                return;
+            }
+            if (choice === 'save') {
+                // Save & Proceed：把当前画布自动存档至最上面的空白存档。
+                const targetSlot = slotsData.find(s => !s.data) || slot;
+                saveCurrentDesignToSlot(targetSlot, { renameAfter: true });
+            }
+            startNewBlankDesign();
+            // 选中槽位若仍为空，则继续作为"当前设计目标槽位"显示 Save 按钮；
+            // 否则退而求其次选择下一个仍为空的存档。
+            if (!slot.data) {
+                activeEmptySlotId = slot.id;
+            } else {
+                const nextEmpty = slotsData.find(s => !s.data);
+                activeEmptySlotId = nextEmpty ? nextEmpty.id : null;
+            }
+            renderSlotsUI();
+            saveDropdown.classList.remove('open');
+        }
 
         function renderSlotsUI() {
             slotList.innerHTML = '';
@@ -2076,10 +2302,18 @@ Peace Love Unity Respect ❤ - Nev</p>
             slotsData.forEach((slot) => {
                 const itemEl = document.createElement('div');
                 itemEl.className = `slot-item ${slot.data ? 'has-data' : ''}`;
-                
-                const timeText = slot.updatedAt ? new Date(slot.updatedAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : t.emptySlot;
-                
-                const slotDisplayName = slot.customName || (currentLang === 'ENG' ? (slot.nameSlotENG || `Design ${slot.id}`) : (slot.nameSlotZH || `存档${slot.id}`));
+                itemEl.dataset.slotId = slot.id;
+
+                const timeText = slot.updatedAt ? new Date(slot.updatedAt).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '';
+
+                // 空白存档统一显示占位名【空白存档/Empty Save】；已保存的存档显示自定义/默认名称。
+                const slotDisplayName = slot.data
+                    ? (slot.customName || (currentLang === 'ENG' ? (slot.nameSlotENG || `Design ${slot.id}`) : (slot.nameSlotZH || `存档${slot.id}`)))
+                    : t.emptySlot;
+
+                // 空白存档默认只显示删除按钮；仅当它是玩家当前选中的"新设计目标槽位"时才额外显示 Save 按钮。
+                const isActiveEmpty = !slot.data && slot.id === activeEmptySlotId;
+                const showSaveBtn = !!slot.data || isActiveEmpty;
 
                 itemEl.innerHTML = `
                     <div class="slot-info" title="双击重命名">
@@ -2087,45 +2321,30 @@ Peace Love Unity Respect ❤ - Nev</p>
                         <span class="slot-time">${timeText}</span>
                     </div>
                     <div class="slot-actions">
-                        <button class="btn-mini load-save-btn" style="background:${slot.data ? '#52c41a' : '#52c41a'};">${slot.data ? t.cover : t.save}</button>
+                        ${showSaveBtn ? `<button class="btn-mini load-save-btn" style="background:#52c41a;">${slot.data ? t.cover : t.save}</button>` : ''}
                         <button class="btn-mini btn-delete-slot" title="删除存档">✕</button>
                     </div>
                 `;
 
-                // 双击重命名
                 const slotInfo = itemEl.querySelector('.slot-info');
                 const slotNameSpan = itemEl.querySelector('.slot-name');
-                slotInfo.addEventListener('dblclick', (e) => {
-                    e.stopPropagation();
-                    const input = document.createElement('input');
-                    input.type = 'text';
-                    input.className = 'slot-name-input';
-                    input.value = slotDisplayName;
-                    slotInfo.replaceChild(input, slotNameSpan);
-                    input.focus();
 
-                    const finishEdit = () => {
-                        const val = input.value.trim();
-                        if (val) slot.customName = val;
-                        localStorage.setItem('kandi_slots_data', JSON.stringify(slotsData));
-                        renderSlotsUI();
-                    };
-
-                    input.addEventListener('blur', finishEdit);
-                    input.addEventListener('keydown', (ev) => {
-                        if (ev.key === 'Enter') finishEdit();
+                // 双击重命名——仅对已保存的存档开放（空白存档的名字是固定占位符）。
+                if (slot.data) {
+                    slotInfo.addEventListener('dblclick', (e) => {
+                        e.stopPropagation();
+                        startRenameEdit(slot, slotInfo, slotNameSpan, { autoDefault: false });
                     });
-                });
+                }
 
                 // 保存/覆盖按钮
-                itemEl.querySelector('.load-save-btn').addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    slot.data = serializeCurrentDesign();
-                    slot.updatedAt = new Date().toISOString();
-                    hasUnsavedChanges = false;
-                    localStorage.setItem('kandi_slots_data', JSON.stringify(slotsData));
-                    renderSlotsUI();
-                });
+                const loadSaveBtn = itemEl.querySelector('.load-save-btn');
+                if (loadSaveBtn) {
+                    loadSaveBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        saveCurrentDesignToSlot(slot, { renameAfter: true });
+                    });
+                }
 
                 // 点击已有存档即可直接切换到该设计，不再需要单独的“读取”按钮。
                 if (slot.data) {
@@ -2149,36 +2368,18 @@ Peace Love Unity Respect ❤ - Nev</p>
                         }
                         openSavedSlot();
                     });
-                    itemEl.querySelector('.slot-info').addEventListener('dblclick', () => {
+                    slotInfo.addEventListener('dblclick', () => {
                         clearTimeout(slotClickTimer);
                     });
                 }
 
-                // 点击空白存档：如果当前设计已经保存，直接开启全新空白设计；
-                // 如果当前仍有未保存修改，则先询问用户。
+                // 点击空白存档：选中该槽位作为新设计目标；已保存则直接新建空白画布，
+                // 未保存则弹出 Save & Proceed / Cancel 弹窗。
                 if (!slot.data) {
                     itemEl.classList.add('slot-empty-clickable');
-                    itemEl.addEventListener('click', () => {
-                        if (hasUnsavedChanges && !confirmDiscardUnsaved()) return;
-                        saveState();
-                        beadsOnString = [];
-                        sidePlateBeads = [];
-                        selectedBeadIds.clear();
-                        centerImage = null;
-                        customBgImage = null;
-                        bgToggleBtn.innerHTML = uploadIconSvg;
-                        bgToggleBtn.classList.remove('danger');
-                        selectionBox = null;
-                        if (typeof sidePlatePosition !== 'undefined') {
-                            sidePlatePosition = null;
-                            positionSidePlateDefault();
-                        }
-                        renderSidePlate();
-                        updateSelectionUI();
-                        drawScene();
-                        autoSaveLastDesign();
-                        hasUnsavedChanges = false;
-                        saveDropdown.classList.remove('open');
+                    itemEl.addEventListener('click', (e) => {
+                        if (e.target.closest('button') || e.target.closest('input')) return;
+                        handleEmptySlotClick(slot);
                     });
                 }
 
@@ -2187,6 +2388,7 @@ Peace Love Unity Respect ❤ - Nev</p>
                     e.stopPropagation();
                     const removeIndex = slotsData.findIndex(s => s.id === slot.id);
                     if (removeIndex !== -1) slotsData.splice(removeIndex, 1);
+                    if (activeEmptySlotId === slot.id) activeEmptySlotId = null;
                     localStorage.setItem('kandi_slots_data', JSON.stringify(slotsData));
                     renderSlotsUI();
                 });
@@ -2195,16 +2397,19 @@ Peace Love Unity Respect ❤ - Nev</p>
             });
         }
 
+        const FLOATING_TRAY_LAYOUT_VERSION = 2;
+
         function serializeCurrentDesign() {
             return {
+                floatingTrayLayoutVersion: FLOATING_TRAY_LAYOUT_VERSION,
                 radius: circle.radius,
                 canvasBgColor: canvasBgColorInput.value,
                 stringColor: stringColorInput.value,
                 showStringLine: showStringLine,
                 centerImageSrc: centerImage ? centerImage.src : null,
                 customBgImageSrc: customBgImage ? customBgImage.src : null,
-                sidePlatePosition: sidePlatePosition ? { ...sidePlatePosition } : null,
-                sidePlateBeads: sidePlateBeads.map(b => {
+                sideTrayPosition: sideTrayPosition ? { ...sideTrayPosition } : null,
+                sideTrayBeads: sideTrayBeads.map(b => {
                     const copy = { ...b };
                     if (copy.charmImg) {
                         copy.charmImgSrc = copy.charmImg.src;
@@ -2258,15 +2463,20 @@ Peace Love Unity Respect ❤ - Nev</p>
                 bgToggleBtn.classList.remove('danger');
             }
 
-            if (data.sidePlatePosition) {
-                sidePlatePosition = { ...data.sidePlatePosition };
-                applySidePlatePosition();
+            if ((data.sideTrayPosition || data.sidePlatePosition) && data.floatingTrayLayoutVersion >= FLOATING_TRAY_LAYOUT_VERSION) {
+                sideTrayPosition = { ...(data.sideTrayPosition || data.sidePlatePosition) };
+                applySideTrayPosition();
+                requestAnimationFrame(positionRecentFloatAboveTray);
             } else {
-                positionSidePlateDefault();
+                // Older saves used the previous tray placement. Start them in the
+                // new default layout shown in the current UI. Manual dragging is
+                // still preserved for designs saved after this layout version.
+                sideTrayPosition = null;
+                positionSideTrayDefault();
             }
 
-            if (data.sidePlateBeads) {
-                sidePlateBeads = data.sidePlateBeads.map(b => {
+            if (data.sideTrayBeads || data.sidePlateBeads) {
+                sideTrayBeads = (data.sideTrayBeads || data.sidePlateBeads).map(b => {
                     if (b.charmImgSrc) {
                         const img = new Image();
                         img.src = b.charmImgSrc;
@@ -2274,10 +2484,10 @@ Peace Love Unity Respect ❤ - Nev</p>
                     }
                     return b;
                 });
-                renderSidePlate();
+                renderSideTray();
             } else {
-                sidePlateBeads = [];
-                renderSidePlate();
+                sideTrayBeads = [];
+                renderSideTray();
             }
 
             if (data.beads) {
@@ -2352,6 +2562,9 @@ Peace Love Unity Respect ❤ - Nev</p>
         const beadAlphaVal = document.getElementById('beadAlphaVal');
 
         const letterInput = document.getElementById('letterInput');
+        const wordInput = document.getElementById('wordInput');
+        const directLetterEditor = document.getElementById('directLetterEditor');
+        let directLetterEditState = null;
         const beadBgColorInput = document.getElementById('beadBgColor');
         const textColorInput = document.getElementById('textColor');
         const selectionBadge = document.getElementById('selectionBadge');
@@ -2411,13 +2624,94 @@ Peace Love Unity Respect ❤ - Nev</p>
             return `${names[type]||type} · ${finishNames[finish]||finish}${color&&color!=='none'?` · ${color}`:''}`;
         }
         function renderBeadCounts() {
-            if (!beadCountsEl) return; if (!recentCountMode) { beadCountsEl.style.display='none'; beadCountsEl.innerHTML=''; return; }
-            const groups=new Map(); [...beadsOnString,...sidePlateBeads].forEach(bead=>{ const key=makeCountKey(bead); if(!groups.has(key)) groups.set(key,{bead,count:0}); groups.get(key).count++; });
-            beadCountsEl.style.display=groups.size?'block':'none'; beadCountsEl.innerHTML='';
-            groups.forEach(({bead,count})=>{ const row=document.createElement('div'); row.className='bead-count-row'; const wrap=document.createElement('div'); wrap.className='bead-count-preview'; const c=document.createElement('canvas'); drawBeadPreviewOnCanvas(c,bead); wrap.appendChild(c); const label=document.createElement('span'); label.style.flex='1'; label.textContent=getCountLabel(bead.type,bead.finish,bead.colorHex||''); const num=document.createElement('span'); num.className='bead-count-number'; num.textContent=String(count); row.append(wrap,label,num); beadCountsEl.appendChild(row); });
+            if (!beadCountsEl) return;
+            if (!recentCountMode) {
+                beadCountsEl.style.display = 'none';
+                beadCountsEl.innerHTML = '';
+                return;
+            }
+
+            const t = i18n[currentLang];
+            const canvasGroups = new Map();
+            const trayGroups = new Map();
+
+            const addToGroup = (groups, bead) => {
+                const key = makeCountKey(bead);
+                if (!groups.has(key)) groups.set(key, { bead, count: 0 });
+                groups.get(key).count++;
+            };
+
+            beadsOnString.forEach(bead => addToGroup(canvasGroups, bead));
+            sideTrayBeads.forEach(bead => addToGroup(trayGroups, bead));
+
+            const totalCanvas = beadsOnString.length;
+            const totalTray = sideTrayBeads.length;
+            const hasAny = totalCanvas > 0 || totalTray > 0;
+
+            beadCountsEl.style.display = hasAny ? 'block' : 'none';
+            beadCountsEl.innerHTML = '';
+            if (!hasAny) return;
+
+            const renderSection = (title, total, groups) => {
+                const section = document.createElement('div');
+                section.className = 'bead-count-section';
+
+                const heading = document.createElement('div');
+                heading.className = 'bead-count-section-title';
+                heading.innerHTML = `<span>${title}</span><strong>${total}</strong>`;
+                section.appendChild(heading);
+
+                groups.forEach(({ bead, count }) => {
+                    const row = document.createElement('div');
+                    row.className = 'bead-count-row';
+
+                    const wrap = document.createElement('div');
+                    wrap.className = 'bead-count-preview';
+                    const c = document.createElement('canvas');
+                    drawBeadPreviewOnCanvas(c, bead);
+                    wrap.appendChild(c);
+
+                    const label = document.createElement('span');
+                    label.style.flex = '1';
+                    label.textContent = getCountLabel(bead.type, bead.finish, bead.colorHex || '');
+
+                    const num = document.createElement('span');
+                    num.className = 'bead-count-number';
+                    num.textContent = String(count);
+
+                    row.append(wrap, label, num);
+                    section.appendChild(row);
+                });
+
+                beadCountsEl.appendChild(section);
+            };
+
+            // Canvas beads always appear first, followed by tray beads.
+            renderSection(t.countCanvas || 'Canvas', totalCanvas, canvasGroups);
+            renderSection(t.countTray || 'Side Tray', totalTray, trayGroups);
         }
         recentCountToggle.addEventListener('change',()=>{ recentCountMode=recentCountToggle.checked; localStorage.setItem('kandi_recent_count_mode',recentCountMode?'1':'0'); renderBeadCounts(); });
         let recentFloatDrag=null;
+        let recentFloatUserMoved=false;
+
+        function positionRecentFloatAboveTray() {
+            if (!recentColorsFloat || recentFloatUserMoved || !sideTrayEl) return;
+            const canvasRect = canvas.getBoundingClientRect();
+            const trayRect = sideTrayEl.getBoundingClientRect();
+            const floatRect = recentColorsFloat.getBoundingClientRect();
+
+            // Default layout matches the current desktop design: the recent-colors
+            // panel sits above the small tray, with its right edge aligned to the
+            // tray's right edge and its top aligned to the canvas. This keeps both
+            // floating panels outside the canvas instead of crowding the toolbar.
+            let left = trayRect.right - floatRect.width;
+            let top = canvasRect.top;
+
+            left = Math.max(8, Math.min(window.innerWidth - floatRect.width - 8, left));
+            top = Math.max(8, Math.min(window.innerHeight - floatRect.height - 8, top));
+            recentColorsFloat.style.left = left + 'px';
+            recentColorsFloat.style.top = top + 'px';
+        }
         recentColorsFloatHeader.addEventListener('pointerdown',(e)=>{ if(e.target.closest('label')) return; const r=recentColorsFloat.getBoundingClientRect(); recentFloatDrag={startX:e.clientX,startY:e.clientY,left:r.left,top:r.top}; recentColorsFloat.classList.add('dragging'); const move=ev=>{ if(!recentFloatDrag)return; const left=Math.max(8,Math.min(window.innerWidth-recentColorsFloat.offsetWidth-8,recentFloatDrag.left+ev.clientX-recentFloatDrag.startX)); const top=Math.max(8,Math.min(window.innerHeight-recentColorsFloat.offsetHeight-8,recentFloatDrag.top+ev.clientY-recentFloatDrag.startY)); recentColorsFloat.style.left=left+'px'; recentColorsFloat.style.top=top+'px'; }; const up=()=>{recentColorsFloat.classList.remove('dragging');recentFloatDrag=null;window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);}; window.addEventListener('pointermove',move);window.addEventListener('pointerup',up); });
         renderRecentColors(); updatePaletteSelectionHighlight();
 
@@ -2526,6 +2820,61 @@ Peace Love Unity Respect ❤ - Nev</p>
         }
         initDefaultRainbowCharm();
 
+        // 十字架挂件：放到画布上后为矢量绘制（charmKind:'cross'），颜色可在属性面板中调整。
+        // 这里生成一个默认白色的缩略图，用于挂件库中拖拽预览。
+        const CROSS_CHARM_DEFAULT_COLOR = '#000000';
+        function initDefaultCrossCharm() {
+            const crossSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+                <path d="M43 8H57V31H76V45H57V92H43V45H24V31H43Z" fill="${CROSS_CHARM_DEFAULT_COLOR}"/>
+            </svg>`;
+            const img = new Image();
+            img.onload = function() {
+                const charmObj = { id: 'cross-default', img: img, charmKind: 'cross', defaultColor: CROSS_CHARM_DEFAULT_COLOR };
+                charmGalleryList.push(charmObj);
+                addCharmToGalleryUI(charmObj);
+            };
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(crossSvg);
+        }
+        initDefaultCrossCharm();
+
+        // 和平标志挂件：改为矢量实时绘制，线条明显加粗，并允许玩家调整颜色。
+        const PEACE_CHARM_DEFAULT_COLOR = '#2b2b2b';
+        const SMILEY_CHARM_DEFAULT_COLOR = '#ffd43b';
+        function initDefaultPeaceCharm() {
+            const peaceSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="38" fill="none" stroke="${PEACE_CHARM_DEFAULT_COLOR}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="50" y1="18" x2="50" y2="82" stroke="${PEACE_CHARM_DEFAULT_COLOR}" stroke-width="11" stroke-linecap="round"/>
+                <line x1="50" y1="50" x2="27" y2="76" stroke="${PEACE_CHARM_DEFAULT_COLOR}" stroke-width="11" stroke-linecap="round"/>
+                <line x1="50" y1="50" x2="73" y2="76" stroke="${PEACE_CHARM_DEFAULT_COLOR}" stroke-width="11" stroke-linecap="round"/>
+            </svg>`;
+            const img = new Image();
+            img.onload = function() {
+                const charmObj = { id: 'peace-default', img: img, charmKind: 'peace', defaultColor: PEACE_CHARM_DEFAULT_COLOR };
+                charmGalleryList.push(charmObj);
+                addCharmToGalleryUI(charmObj);
+            };
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(peaceSvg);
+        }
+        initDefaultPeaceCharm();
+
+        // 圆形笑脸挂件：圆形彩色面部 + 两个点状眼睛 + 沿圆形曲率绘制的笑弧。
+        function initDefaultSmileyCharm() {
+            const smileySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" fill="${SMILEY_CHARM_DEFAULT_COLOR}" stroke="#b38b00" stroke-width="5"/>
+                <circle cx="36" cy="42" r="6.5" fill="#222"/>
+                <circle cx="64" cy="42" r="6.5" fill="#222"/>
+                <path d="M 29,59 A 22,22 0 0,0 71,59" fill="none" stroke="#222" stroke-width="5" stroke-linecap="round"/>
+            </svg>`;
+            const img = new Image();
+            img.onload = function() {
+                const charmObj = { id: 'smiley-default', img: img, charmKind: 'smiley', defaultColor: SMILEY_CHARM_DEFAULT_COLOR };
+                charmGalleryList.push(charmObj);
+                addCharmToGalleryUI(charmObj);
+            };
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(smileySvg);
+        }
+        initDefaultSmileyCharm();
+
         function saveState() {
             if (historyStack.length >= MAX_HISTORY) historyStack.shift();
             const beadsData = beadsOnString.map(b => {
@@ -2572,7 +2921,20 @@ Peace Love Unity Respect ❤ - Nev</p>
             }
 
             const activeTag = document.activeElement ? document.activeElement.tagName : '';
-            if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return; // 避免干扰文本输入框
+            if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || document.activeElement?.isContentEditable) return; // 避免干扰文本输入框
+
+            // 选中珠子后可直接使用 Backspace / Delete 删除。
+            // 仅作用于画布上的珠子，不影响输入框、托盘内容或浏览器默认文本删除行为。
+            if ((e.key === 'Backspace' || e.key === 'Delete') && selectedBeadIds.size > 0) {
+                e.preventDefault();
+                saveState();
+                beadsOnString = beadsOnString.filter(b => !selectedBeadIds.has(b.id));
+                selectedBeadIds.clear();
+                updateSelectionUI();
+                drawScene();
+                autoSaveLastDesign();
+                return;
+            }
 
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') {
                 if (selectedBeadIds.size > 0) {
@@ -2657,6 +3019,115 @@ Peace Love Unity Respect ❤ - Nev</p>
             return `rgba(${Math.floor(r * factor)}, ${Math.floor(g * factor)}, ${Math.floor(b * factor)}, ${a})`;
         }
 
+        // ============ 十字架挂件（矢量绘制，可调颜色） ============
+        // 十字架挂件不使用固定颜色的位图，而是每次按 bead.charmColor 实时矢量绘制，
+        // 这样玩家选中它后可以像调整珠子颜色一样自由更换颜色。
+        // 用圆角多边形描一整条十字轮廓（12 个顶点），避免竖臂和横臂拼接处出现接缝。
+        function traceCrossPath(ctx, size) {
+            // 细一些、直角十字架；横臂位置略微上移。
+            const barHalf = size * 0.075;
+            const topY = -size * 0.46;
+            const bottomY = size * 0.46;
+            const crossTop = -size * 0.20;
+            const crossBottom = -size * 0.05;
+            const leftX = -size * 0.34;
+            const rightX = size * 0.34;
+
+            ctx.beginPath();
+            ctx.moveTo(-barHalf, topY);
+            ctx.lineTo(barHalf, topY);
+            ctx.lineTo(barHalf, crossTop);
+            ctx.lineTo(rightX, crossTop);
+            ctx.lineTo(rightX, crossBottom);
+            ctx.lineTo(barHalf, crossBottom);
+            ctx.lineTo(barHalf, bottomY);
+            ctx.lineTo(-barHalf, bottomY);
+            ctx.lineTo(-barHalf, crossBottom);
+            ctx.lineTo(leftX, crossBottom);
+            ctx.lineTo(leftX, crossTop);
+            ctx.lineTo(-barHalf, crossTop);
+            ctx.closePath();
+        }
+
+        function drawCrossCharmShape(ctx, size, color) {
+            const fillColor = color || CROSS_CHARM_DEFAULT_COLOR;
+            ctx.save();
+            traceCrossPath(ctx, size);
+            // 与和平符号一致：只有玩家选择的颜色，没有额外 outline。
+            ctx.fillStyle = fillColor;
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawPeaceCharmShape(ctx, size, color) {
+            const strokeColor = color || PEACE_CHARM_DEFAULT_COLOR;
+            ctx.save();
+            ctx.strokeStyle = strokeColor;
+            ctx.lineWidth = Math.max(2, size * 0.11);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.arc(0, 0, size * 0.38, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(0, -size * 0.325);
+            ctx.lineTo(0, size * 0.325);
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-size * 0.214, size * 0.245);
+            ctx.moveTo(0, 0);
+            ctx.lineTo(size * 0.214, size * 0.245);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        function drawSmileyCharmShape(ctx, size, color) {
+            const faceColor = SMILEY_CHARM_DEFAULT_COLOR;
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(0, 0, size * 0.40, 0, Math.PI * 2);
+            ctx.fillStyle = faceColor;
+            ctx.fill();
+            ctx.lineWidth = Math.max(3, size * 0.055);
+            ctx.strokeStyle = getDarkerColor(faceColor, 0.72);
+            ctx.stroke();
+
+            ctx.fillStyle = '#222222';
+            const eyeR = size * 0.065;
+            ctx.beginPath();
+            ctx.arc(-size * 0.14, -size * 0.08, eyeR, 0, Math.PI * 2);
+            ctx.arc(size * 0.14, -size * 0.08, eyeR, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = '#222222';
+            ctx.lineWidth = Math.max(2, size * 0.045);
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(0, size * 0.02, size * 0.23, 0.12 * Math.PI, 0.88 * Math.PI);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        // Letter beads: canvas's built-in 'middle' textBaseline centers text using
+        // generic font metrics, not the actual glyph shape. That makes letters with
+        // descenders (g, j, p, q, y) visually sit too low on the bead. This measures
+        // the real glyph bounding box so the visible letter itself is optically
+        // centered on the bead, regardless of ascenders/descenders.
+        // NOTE: ctx.font must already be set before calling this. Call with
+        // ctx.textBaseline = 'alphabetic' and use the returned value as the y
+        // argument to fillText (with x centered via textAlign = 'center').
+        function getLetterBeadYOffset(ctx, text) {
+            try {
+                const m = ctx.measureText(text || '');
+                if (typeof m.actualBoundingBoxAscent === 'number' && typeof m.actualBoundingBoxDescent === 'number' &&
+                    (m.actualBoundingBoxAscent || m.actualBoundingBoxDescent)) {
+                    return (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+                }
+            } catch (e) {}
+            // Fallback if detailed glyph metrics aren't supported: nudge descender
+            // letters up a bit since we can't measure their true bounding box.
+            return /[gjpqy]/.test(text || '') ? -1.5 : 1.5;
+        }
+
         uploadCharmBtn.addEventListener('click', () => charmInput.click());
         charmInput.addEventListener('change', (e) => {
             const files = Array.from(e.target.files);
@@ -2705,6 +3176,19 @@ Peace Love Unity Respect ❤ - Nev</p>
                 beadsOnString.forEach(bead => {
                     if (selectedBeadIds.has(bead.id) && bead.type === 'custom-charm') {
                         bead.charmOffset = val;
+                    }
+                });
+                drawScene();
+                autoSaveLastDesign();
+            }
+        });
+
+        charmColorPicker.addEventListener('input', (e) => {
+            const val = e.target.value;
+            if (selectedBeadIds.size > 0) {
+                beadsOnString.forEach(bead => {
+                    if (selectedBeadIds.has(bead.id) && bead.type === 'custom-charm' && ['cross', 'peace'].includes(bead.charmKind)) {
+                        bead.charmColor = val;
                     }
                 });
                 drawScene();
@@ -2823,8 +3307,64 @@ Peace Love Unity Respect ❤ - Nev</p>
             }
         }
 
+        function getSelectedLetterBeadsLeftToRight() {
+            return beadsOnString.filter(b => selectedBeadIds.has(b.id) && (b.type === 'circle-letter' || b.type === 'square-letter'))
+                .sort((a, b) => (a.x - b.x) || (a.y - b.y));
+        }
+
+        function applyWordToSelectedLetters(value) {
+            const letters = getSelectedLetterBeadsLeftToRight();
+            const word = String(value || '').trim();
+            if (!letters.length) return;
+            if (word.length !== letters.length) {
+                wordInput.setCustomValidity(`Please enter exactly ${letters.length} characters.`);
+                wordInput.reportValidity();
+                return;
+            }
+            wordInput.setCustomValidity('');
+            saveState();
+            letters.forEach((bead, index) => { bead.text = word[index]; });
+            drawScene();
+            autoSaveLastDesign();
+        }
+
+        function positionDirectLetterEditor(bead) {
+            const rect = canvas.getBoundingClientRect();
+            const scale = rect.width / canvas.width;
+            directLetterEditor.style.left = `${rect.left + bead.x * scale - 21}px`;
+            directLetterEditor.style.top = `${rect.top + bead.y * scale - 21}px`;
+        }
+
+        function closeDirectLetterEditor(commit = true) {
+            if (!directLetterEditState) return;
+            const state = directLetterEditState;
+            directLetterEditState = null;
+            directLetterEditor.style.display = 'none';
+            if (commit) {
+                const value = directLetterEditor.value.trim();
+                if (value) {
+                    saveState();
+                    state.bead.text = value.slice(0, 1);
+                    letterInput.value = state.bead.text;
+                    drawScene();
+                    autoSaveLastDesign();
+                }
+            }
+        }
+
+        function openDirectLetterEditor(bead) {
+            closeDirectLetterEditor(false);
+            directLetterEditState = { bead };
+            directLetterEditor.value = bead.text || 'A';
+            positionDirectLetterEditor(bead);
+            directLetterEditor.style.display = 'block';
+            directLetterEditor.focus();
+            directLetterEditor.select();
+        }
+
         function updateSelectionUI() {
             let hasCharmSelected = false;
+            let hasColorCharmSelected = false;
             const t = i18n[currentLang];
 
             if (selectedBeadIds.size === 1) {
@@ -2838,6 +3378,12 @@ Peace Love Unity Respect ❤ - Nev</p>
                         hasCharmSelected = true;
                         charmOffsetSlider.value = bead.charmOffset || 70;
                         charmOffsetVal.textContent = bead.charmOffset || 70;
+                        if (['cross', 'peace'].includes(bead.charmKind)) {
+                            hasColorCharmSelected = true;
+                            const defaultColor = bead.charmKind === 'peace' ? PEACE_CHARM_DEFAULT_COLOR :
+                                (bead.charmKind === 'smiley' ? SMILEY_CHARM_DEFAULT_COLOR : CROSS_CHARM_DEFAULT_COLOR);
+                            charmColorPicker.value = bead.charmColor || defaultColor;
+                        }
                     }
 
                     if (bead.colorHex) ponyColorInput.value = bead.colorHex;
@@ -2859,16 +3405,44 @@ Peace Love Unity Respect ❤ - Nev</p>
                 selectionBadge.style.display = 'inline-block';
                 selectionBadge.textContent = t.selectedCount.replace('{n}', selectedBeadIds.size);
 
+                let hasLetterSelected = false;
+                let firstSelectedLetter = null;
                 beadsOnString.forEach(b => {
-                    if (selectedBeadIds.has(b.id) && b.type === 'custom-charm') {
-                        hasCharmSelected = true;
+                    if (!selectedBeadIds.has(b.id)) return;
+                    if (b.type === 'custom-charm') hasCharmSelected = true;
+                    if (b.type === 'custom-charm' && b.charmKind === 'cross') hasCrossCharmSelected = true;
+                    if (b.type === 'circle-letter' || b.type === 'square-letter') {
+                        hasLetterSelected = true;
+                        if (firstSelectedLetter === null) firstSelectedLetter = b;
                     }
                 });
+
+                // 多选中包含字母珠时展开字母属性；这里只把第一个字母珠的内容
+                // 显示到控件中，绝不会因为显示/调色而修改其他字母珠原本的文字。
+                if (hasLetterSelected) {
+                    updateLetterControlsVisibility('circle-letter');
+                    const selectedLetters = getSelectedLetterBeadsLeftToRight();
+                    wordInput.style.display = selectedLetters.length > 1 ? 'inline-block' : 'none';
+                    wordInput.placeholder = currentLang === 'ZH' ? `输入${selectedLetters.length}个字母` : `Enter ${selectedLetters.length} letters`;
+                    wordInput.setAttribute('aria-label', currentLang === 'ZH' ? `输入${selectedLetters.length}个字母` : `Enter ${selectedLetters.length} letters`);
+                    if (firstSelectedLetter) {
+                        if (firstSelectedLetter.text) letterInput.value = firstSelectedLetter.text;
+                        if (firstSelectedLetter.bgColor) beadBgColorInput.value = firstSelectedLetter.bgColor;
+                        if (firstSelectedLetter.textColor) textColorInput.value = firstSelectedLetter.textColor;
+                        updatePreviewIcons(firstSelectedLetter.color || '#ff4646', letterInput.value);
+                    }
+                } else {
+                    updateLetterControlsVisibility(null);
+                    wordInput.style.display = 'none';
+                }
             } else {
                 selectionBadge.style.display = 'none';
+                updateLetterControlsVisibility(null);
+                wordInput.style.display = 'none';
             }
 
             charmOffsetRow.style.display = hasCharmSelected ? 'flex' : 'none';
+            charmColorRow.style.display = hasColorCharmSelected ? 'flex' : 'none';
 
             drawScene();
             updateContextMenuPosition();
@@ -3090,7 +3664,16 @@ Peace Love Unity Respect ❤ - Nev</p>
                         ctx.stroke();
                     }
 
-                    if (bead.charmImg) {
+                    if (['cross', 'peace', 'smiley'].includes(bead.charmKind)) {
+                        const charmSize = 56 * (beadScale / 4);
+                        ctx.translate(charmX, charmY);
+                        if (bead.rotation) {
+                            ctx.rotate((bead.rotation * Math.PI) / 180);
+                        }
+                        if (bead.charmKind === 'cross') drawCrossCharmShape(ctx, charmSize, bead.charmColor);
+                        else if (bead.charmKind === 'peace') drawPeaceCharmShape(ctx, charmSize, bead.charmColor);
+                        else if (bead.charmKind === 'smiley') drawSmileyCharmShape(ctx, charmSize, bead.charmColor);
+                    } else if (bead.charmImg) {
                         const charmSize = 56 * (beadScale / 4);
                         ctx.translate(charmX, charmY);
                         if (bead.rotation) {
@@ -3166,10 +3749,10 @@ Peace Love Unity Respect ❤ - Nev</p>
 
                 if (bead.type === 'circle-letter' || bead.type === 'square-letter') {
                     ctx.fillStyle = bead.textColor;
-                    ctx.font = '700 18px "Fredoka", sans-serif';
+                    ctx.font = '900 18px "Nunito", "Arial Rounded MT Bold", Arial, sans-serif';
                     ctx.textAlign = 'center'; 
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(bead.text, 0, 1.5);
+                    ctx.textBaseline = 'alphabetic';
+                    ctx.fillText(bead.text, 0, getLetterBeadYOffset(ctx, bead.text));
                 }
 
                 ctx.clip(); 
@@ -3182,8 +3765,6 @@ Peace Love Unity Respect ❤ - Nev</p>
                     ctx.fillStyle = grad;
                     ctx.fill();
 
-                    ctx.fillStyle = 'rgba(255,255,255,0.8)';
-                    ctx.beginPath(); ctx.arc(-4, -4, 2, 0, Math.PI * 2); ctx.fill();
 
                 } else if (finish === 'matte') {
                     const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, 14);
@@ -3273,6 +3854,8 @@ Peace Love Unity Respect ❤ - Nev</p>
                 ctx.strokeRect(x, y, w, h);
                 ctx.restore();
             }
+            // Keep bead inventory counts live whenever the scene changes.
+            renderBeadCounts();
         }
 
         exportBtn.addEventListener('click', () => {
@@ -3397,60 +3980,71 @@ Peace Love Unity Respect ❤ - Nev</p>
         }
         bindDraggableBeads();
 
-        // ================= 小托盘 (Side Plate) =================
-        const sidePlateEl = document.getElementById('sidePlate');
-        const sidePlateItemsEl = document.getElementById('sidePlateItems');
-        let sidePlatePosition = null;
+        // ================= 小托盘 (Side Tray) =================
+        const sideTrayEl = document.getElementById('sideTray');
+        const sideTrayItemsEl = document.getElementById('sideTrayItems');
+        let sideTrayPosition = null;
         let trayDragState = null;
 
-        function applySidePlatePosition() {
-            if (!sidePlatePosition) return;
-            sidePlateEl.style.left = `${sidePlatePosition.left}px`;
-            sidePlateEl.style.top = `${sidePlatePosition.top}px`;
-            sidePlateEl.style.transform = 'none';
+        function applySideTrayPosition() {
+            if (!sideTrayPosition) return;
+            sideTrayEl.style.left = `${sideTrayPosition.left}px`;
+            sideTrayEl.style.top = `${sideTrayPosition.top}px`;
+            sideTrayEl.style.transform = 'none';
         }
 
-        function positionSidePlateDefault() {
+        function positionSideTrayDefault() {
             const canvasRect = canvas.getBoundingClientRect();
-            const trayRect = sidePlateEl.getBoundingClientRect();
-            const gap = 20;
+            const trayRect = sideTrayEl.getBoundingClientRect();
+            const gap = 14;
+
+            // Default placement: immediately to the left of the canvas and about
+            // 38% down from the canvas top, matching the reference layout.
+            // If the tray cannot fit on the left, fall back to the right side.
             let left = canvasRect.left - trayRect.width - gap;
             if (left < 10) left = canvasRect.right + gap;
-            let top = canvasRect.top + (canvasRect.height - trayRect.height) / 2;
+
+            const preferredOffset = canvasRect.height * 0.38;
+            let top = canvasRect.top + preferredOffset;
             top = Math.max(10, Math.min(window.innerHeight - trayRect.height - 10, top));
-            sidePlatePosition = { left, top };
-            applySidePlatePosition();
+
+            sideTrayPosition = { left, top };
+            applySideTrayPosition();
+            requestAnimationFrame(positionRecentFloatAboveTray);
         }
 
-        function ensureSidePlateOutsideCanvas() {
-            if (!sidePlatePosition) positionSidePlateDefault();
-            else applySidePlatePosition();
+        function ensureSideTrayOutsideCanvas() {
+            if (!sideTrayPosition) positionSideTrayDefault();
+            else applySideTrayPosition();
         }
 
-        sidePlateEl.addEventListener('pointerdown', (e) => {
+        sideTrayEl.addEventListener('pointerdown', (e) => {
             if (e.target.closest('.tray-bead-item')) return;
             e.preventDefault(); e.stopPropagation();
-            const r = sidePlateEl.getBoundingClientRect();
+            const r = sideTrayEl.getBoundingClientRect();
             trayDragState = { offsetX: e.clientX - r.left, offsetY: e.clientY - r.top };
-            sidePlateEl.classList.add('dragging');
-            sidePlateEl.setPointerCapture?.(e.pointerId);
+            sideTrayEl.classList.add('dragging');
+            sideTrayEl.setPointerCapture?.(e.pointerId);
         });
-        sidePlateEl.addEventListener('pointermove', (e) => {
+        sideTrayEl.addEventListener('pointermove', (e) => {
             if (!trayDragState) return;
-            const r = sidePlateEl.getBoundingClientRect();
+            const r = sideTrayEl.getBoundingClientRect();
             const left = Math.max(6, Math.min(window.innerWidth - r.width - 6, e.clientX - trayDragState.offsetX));
             const top = Math.max(6, Math.min(window.innerHeight - r.height - 6, e.clientY - trayDragState.offsetY));
-            sidePlatePosition = { left, top };
-            applySidePlatePosition();
+            sideTrayPosition = { left, top };
+            applySideTrayPosition();
         });
-        sidePlateEl.addEventListener('pointerup', () => {
+        sideTrayEl.addEventListener('pointerup', () => {
             if (!trayDragState) return;
             trayDragState = null;
-            sidePlateEl.classList.remove('dragging');
+            sideTrayEl.classList.remove('dragging');
             autoSaveLastDesign();
         });
-        sidePlateEl.addEventListener('pointercancel', () => { trayDragState = null; sidePlateEl.classList.remove('dragging'); });
-        window.addEventListener('resize', () => { if (!sidePlatePosition) positionSidePlateDefault(); });
+        sideTrayEl.addEventListener('pointercancel', () => { trayDragState = null; sideTrayEl.classList.remove('dragging'); });
+        window.addEventListener('resize', () => {
+            if (!sideTrayPosition) positionSideTrayDefault();
+            else requestAnimationFrame(positionRecentFloatAboveTray);
+        });
 
         function isPointInElementRect(clientX, clientY, el) {
             const r = el.getBoundingClientRect();
@@ -3490,7 +4084,10 @@ Peace Love Unity Respect ❤ - Nev</p>
                 ctx.save();
                 ctx.translate(size / 2, size / 2);
                 if (bead.rotation) ctx.rotate((bead.rotation * Math.PI) / 180);
-                if (bead.charmImg) {
+                if (bead.charmKind === 'cross') drawCrossCharmShape(ctx, charmSize, bead.charmColor);
+                else if (bead.charmKind === 'peace') drawPeaceCharmShape(ctx, charmSize, bead.charmColor);
+                else if (bead.charmKind === 'smiley') drawSmileyCharmShape(ctx, charmSize, bead.charmColor);
+                else if (bead.charmImg) {
                     ctx.drawImage(bead.charmImg, -charmSize / 2, -charmSize / 2, charmSize, charmSize);
                 }
                 ctx.restore();
@@ -3576,10 +4173,10 @@ Peace Love Unity Respect ❤ - Nev</p>
 
             if (isLetterBead) {
                 ctx.fillStyle = bead.textColor;
-                ctx.font = '700 18px "Fredoka", sans-serif';
+                ctx.font = '900 18px "Nunito", "Arial Rounded MT Bold", Arial, sans-serif';
                 ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(bead.text, 0, 1.5);
+                ctx.textBaseline = 'alphabetic';
+                ctx.fillText(bead.text, 0, getLetterBeadYOffset(ctx, bead.text));
             }
 
             ctx.clip();
@@ -3592,10 +4189,6 @@ Peace Love Unity Respect ❤ - Nev</p>
                 ctx.fillStyle = grad;
                 ctx.fill();
 
-                ctx.fillStyle = 'rgba(255,255,255,0.8)';
-                ctx.beginPath();
-                ctx.arc(-4, -4, 2, 0, Math.PI * 2);
-                ctx.fill();
             } else if (finish === 'matte') {
                 const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, 14);
                 grad.addColorStop(0, 'rgba(255,255,255,0.15)');
@@ -3623,9 +4216,9 @@ Peace Love Unity Respect ❤ - Nev</p>
             ctx.restore();
         }
 
-        function renderSidePlate() {
-            sidePlateItemsEl.innerHTML = '';
-            sidePlateBeads.forEach((bead, index) => {
+        function renderSideTray() {
+            sideTrayItemsEl.innerHTML = '';
+            sideTrayBeads.forEach((bead, index) => {
                 const item = document.createElement('div');
                 item.className = `tray-bead-item shape-${bead.type}`;
                 item.dataset.trayIndex = index;
@@ -3644,16 +4237,16 @@ Peace Love Unity Respect ❤ - Nev</p>
                 preview.style.outline = 'none';
                 item.appendChild(preview);
                 item.addEventListener('pointerdown', (e) => handleTrayBeadPointerDown(e, index));
-                sidePlateItemsEl.appendChild(item);
+                sideTrayItemsEl.appendChild(item);
             });
         }
-        renderSidePlate();
-        requestAnimationFrame(ensureSidePlateOutsideCanvas);
+        renderSideTray();
+        requestAnimationFrame(ensureSideTrayOutsideCanvas);
 
         function handleTrayBeadPointerDown(e, index) {
             e.preventDefault();
             e.stopPropagation();
-            const beadData = sidePlateBeads[index];
+            const beadData = sideTrayBeads[index];
             draggingState = { mode: 'FROM_TRAY', trayIndex: index, beadData: { ...beadData } };
             const ghostEl = e.currentTarget.querySelector('canvas').cloneNode(true);
             // 拖出托盘时也保持珠子原本的 1:1 尺寸，不再强制缩成 44px。
@@ -3666,6 +4259,27 @@ Peace Love Unity Respect ❤ - Nev</p>
             window.addEventListener('pointermove', onPointerMove);
             window.addEventListener('pointerup', onPointerUp);
         }
+
+        wordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                applyWordToSelectedLetters(wordInput.value);
+            }
+        });
+        wordInput.addEventListener('input', () => {
+            const letters = getSelectedLetterBeadsLeftToRight();
+            if (letters.length > 1 && wordInput.value.length === letters.length) {
+                applyWordToSelectedLetters(wordInput.value);
+            }
+        });
+        directLetterEditor.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); closeDirectLetterEditor(true); }
+            if (e.key === 'Escape') { e.preventDefault(); closeDirectLetterEditor(false); }
+        });
+        directLetterEditor.addEventListener('blur', () => closeDirectLetterEditor(true));
+        window.addEventListener('resize', () => {
+            if (directLetterEditState) positionDirectLetterEditor(directLetterEditState.bead);
+        });
 
         canvas.addEventListener('dblclick', (e) => {
             const rect = canvas.getBoundingClientRect();
@@ -3680,15 +4294,10 @@ Peace Love Unity Respect ❤ - Nev</p>
                     const hitLimit = 5.0 * beadScale;
                     const dist = Math.hypot(b.x - clickX, b.y - clickY);
                     if (dist <= hitLimit) {
-                        const t = i18n[currentLang];
-                        const newChar = prompt(t.inputPrompt, b.text || 'A');
-                        if (newChar !== null && newChar.trim() !== '') {
-                            saveState();
-                            b.text = newChar.trim().slice(0, 1);
-                            letterInput.value = b.text;
-                            drawScene();
-                            autoSaveLastDesign();
-                        }
+                        selectedBeadIds.clear();
+                        selectedBeadIds.add(b.id);
+                        updateSelectionUI();
+                        openDirectLetterEditor(b);
                         break;
                     }
                 }
@@ -3726,35 +4335,8 @@ Peace Love Unity Respect ❤ - Nev</p>
 
             const clickedBeadBeforePlacement = getClickedBeadAt(clickX, clickY);
 
-            // 选定珠子形状后，单击空白画布即可直接放置。
-            // 如果点击位置已经有珠子，则优先选中/编辑已有珠子，不创建新珠子。
-            if (placementType && !clickedBeadBeforePlacement) {
-                const dropAngle = Math.atan2(clickY - circle.y, clickX - circle.x);
-                const colorHex = ponyColorInput.value;
-                const alpha = parseFloat(beadAlphaSlider.value);
-                const colorRgba = hexToRgba(colorHex, alpha);
-                const char = letterInput.value.slice(0, 1) || 'A';
-                const newId = Date.now() + Math.random();
-                saveState();
-                beadsOnString.push({
-                    id:newId, type:placementType, angle:dropAngle,
-                    x:circle.x + circle.radius*Math.cos(dropAngle),
-                    y:circle.y + circle.radius*Math.sin(dropAngle),
-                    color:colorRgba, colorHex:colorHex, alpha:alpha,
-                    bgColor:beadBgColorInput.value, textColor:textColorInput.value, text:char,
-                    finish:finishTypeSelect.value, sizeLevel:4, scale:sizeLevelScaleMap[4], rotation:0
-                });
-                beadsOnString.sort((a,b)=>a.angle-b.angle);
-                selectedBeadIds.clear(); selectedBeadIds.add(newId);
-                addRecentColor(colorHex);
-                // Keep the selected palette shape active so the player can place
-                // multiple identical beads with consecutive canvas clicks.
-                updatePaletteSelectionHighlight();
-                updateSelectionUI(); drawScene(); autoSaveLastDesign();
-                return;
-            }
-
-            // 检测旋转 Icon 的点击
+            // 旋转 Icon 必须优先于“添加珠子”逻辑处理。
+            // 否则在已经选择一种珠子时，点击旋转 Icon 会被误认为是在空白处添加新珠子。
             if (selectedBeadIds.size === 1) {
                 const singleId = Array.from(selectedBeadIds)[0];
                 const selectedBead = beadsOnString.find(b => b.id === singleId);
@@ -3774,6 +4356,51 @@ Peace Love Unity Respect ❤ - Nev</p>
                         return;
                     }
                 }
+            }
+
+            // 只有点击“虚线圆形手链轨道”附近的空白位置时，才允许添加新珠子。
+            // 灵敏范围刻意缩小，避免点击珠子附近、旋转 Icon 或其它画布区域时误添加。
+            const stringPlacementTolerance = 10;
+            const distanceFromString = Math.abs(
+                Math.hypot(clickX - circle.x, clickY - circle.y) - circle.radius
+            );
+            const isOnStringPlacementZone = distanceFromString <= stringPlacementTolerance;
+
+            // 选定珠子形状后，只能在虚线手链轨道上的空白位置添加。
+            // 如果点击位置已经有珠子，则优先选中/编辑已有珠子，不创建新珠子。
+            if (placementType && !clickedBeadBeforePlacement) {
+                if (!isOnStringPlacementZone) {
+                    // 不在手链虚线上：保持当前珠子类型选择，但不创建珠子。
+                    // 这样用户可以安全地点击旋转 Icon、已有珠子或其它控制区域。
+                } else {
+                    const dropAngle = Math.atan2(clickY - circle.y, clickX - circle.x);
+                    const colorHex = ponyColorInput.value;
+                    const alpha = parseFloat(beadAlphaSlider.value);
+                    const colorRgba = hexToRgba(colorHex, alpha);
+                    const char = letterInput.value.slice(0, 1) || 'A';
+                    const newId = Date.now() + Math.random();
+                    saveState();
+                    beadsOnString.push({
+                        id:newId, type:placementType, angle:dropAngle,
+                        x:circle.x + circle.radius*Math.cos(dropAngle),
+                        y:circle.y + circle.radius*Math.sin(dropAngle),
+                        color:colorRgba, colorHex:colorHex, alpha:alpha,
+                        bgColor:beadBgColorInput.value, textColor:textColorInput.value, text:char,
+                        finish:finishTypeSelect.value, sizeLevel:4, scale:sizeLevelScaleMap[4], rotation:0
+                    });
+                    beadsOnString.sort((a,b)=>a.angle-b.angle);
+                    selectedBeadIds.clear(); selectedBeadIds.add(newId);
+                    addRecentColor(colorHex);
+                    // Keep the selected palette shape active so the player can place
+                    // multiple identical beads with consecutive canvas clicks.
+                    updatePaletteSelectionHighlight();
+                    updateSelectionUI(); drawScene(); autoSaveLastDesign();
+                    return;
+                }
+            }
+
+            if (placementType && !clickedBeadBeforePlacement && !isOnStringPlacementZone) {
+                return;
             }
 
             const boxSize = circle.radius * 1.1 * imageScale;
@@ -3804,23 +4431,38 @@ Peace Love Unity Respect ❤ - Nev</p>
                     return;
                 }
 
-                // Start in TRACK mode. While the pointer remains near the string,
-                // the bead follows the nearest point on the track. Only when the
-                // user deliberately pulls it away from the track does it detach
-                // and become freely draggable.
-                const pointerToBeadX = clickX - clickedBead.x;
-                const pointerToBeadY = clickY - clickedBead.y;
-                draggingState = {
-                    mode: 'EXISTING_TRACK',
-                    beadId: clickedBead.id,
-                    pointerOffsetX: pointerToBeadX,
-                    pointerOffsetY: pointerToBeadY,
-                    detachDistance: 30
-                };
+                if (selectedBeadIds.size > 1 && selectedBeadIds.has(clickedBead.id) && !(e.ctrlKey || e.metaKey)) {
+                    // 多选后拖动任意一个已选珠子：整组沿手链一起移动，保持珠子之间的相对位置。
+                    const startAngle = Math.atan2(clickY - circle.y, clickX - circle.x);
+                    const initialBeadAngles = {};
+                    beadsOnString.forEach(b => {
+                        if (selectedBeadIds.has(b.id)) initialBeadAngles[b.id] = b.angle;
+                    });
+                    saveState();
+                    draggingState = {
+                        mode: 'EXISTING_GROUP',
+                        startAngle,
+                        initialBeadAngles
+                    };
+                } else {
+                    // 单选珠子仍保持原有沿轨道拖动/脱离轨道自由拖动行为。
+                    const pointerToBeadX = clickX - clickedBead.x;
+                    const pointerToBeadY = clickY - clickedBead.y;
+                    draggingState = {
+                        mode: 'EXISTING_TRACK',
+                        beadId: clickedBead.id,
+                        pointerOffsetX: pointerToBeadX,
+                        pointerOffsetY: pointerToBeadY,
+                        detachDistance: 30
+                    };
+                }
             } else if (isInsideCenterBox) {
                 centerImageInput.click();
             } else {
-                if (clickX < circle.x - circle.radius) {
+                // 画布左侧的旋转区域保留原来的整圈旋转功能；该区域不参与框选。
+                // 其他空白区域支持拖拽框选。简单点击空白区域则取消当前选择。
+                const isWholeBraceletRotateZone = clickX < circle.x - circle.radius;
+                if (isWholeBraceletRotateZone) {
                     saveState();
                     const startMouseAngle = Math.atan2(clickY - circle.y, clickX - circle.x);
                     const initialAngles = beadsOnString.map(b => ({ id: b.id, angle: b.angle }));
@@ -3831,9 +4473,7 @@ Peace Love Unity Respect ❤ - Nev</p>
                         initialAngles: initialAngles
                     };
                 } else {
-                    selectedBeadIds.clear();
-                    updateSelectionUI();
-                    selectionBox = { startX: clickX, startY: clickY, currentX: clickX, currentY: clickY };
+                    selectionBox = { startX: clickX, startY: clickY, currentX: clickX, currentY: clickY, moved: false };
                     draggingState = { mode: 'BOX_SELECT' };
                 }
             }
@@ -3867,10 +4507,10 @@ Peace Love Unity Respect ❤ - Nev</p>
                     draggingState.moved = Math.hypot(e.clientX - draggingState.startClientX, e.clientY - draggingState.startClientY) > 6;
                 }
                 updateGhostPos(e.clientX, e.clientY);
-                if (isPointInElementRect(e.clientX, e.clientY, sidePlateEl)) {
-                    sidePlateEl.classList.add('drag-over');
+                if (isPointInElementRect(e.clientX, e.clientY, sideTrayEl)) {
+                    sideTrayEl.classList.add('drag-over');
                 } else {
-                    sidePlateEl.classList.remove('drag-over');
+                    sideTrayEl.classList.remove('drag-over');
                 }
             } else if (draggingState.mode === 'BOX_SELECT') {
                 selectionBox.currentX = mouseX;
@@ -3881,12 +4521,18 @@ Peace Love Unity Respect ❤ - Nev</p>
                 const yMin = Math.min(selectionBox.startY, selectionBox.currentY);
                 const yMax = Math.max(selectionBox.startY, selectionBox.currentY);
 
-                selectedBeadIds.clear();
-                beadsOnString.forEach(b => {
-                    if (b.x >= xMin && b.x <= xMax && b.y >= yMin && b.y <= yMax) {
-                        selectedBeadIds.add(b.id);
-                    }
-                });
+                const moved = Math.hypot(selectionBox.currentX - selectionBox.startX, selectionBox.currentY - selectionBox.startY) > 6;
+                selectionBox.moved = moved;
+                if (moved) {
+                    // 一旦真正拖动框选，才开始更新选择；简单点击空白不会清掉框选状态。
+                    selectedBeadIds.clear();
+                    beadsOnString.forEach(b => {
+                        if (b.x >= xMin && b.x <= xMax && b.y >= yMin && b.y <= yMax) {
+                            selectedBeadIds.add(b.id);
+                        }
+                    });
+                    updateSelectionUI();
+                }
 
                 drawScene();
             } else if (draggingState.mode === 'EXISTING_TRACK') {
@@ -3914,8 +4560,8 @@ Peace Love Unity Respect ❤ - Nev</p>
                         bead.x = circle.x + circle.radius * Math.cos(snapAngle);
                         bead.y = circle.y + circle.radius * Math.sin(snapAngle);
                     }
-                    if (isPointInElementRect(e.clientX, e.clientY, sidePlateEl)) sidePlateEl.classList.add('drag-over');
-                    else sidePlateEl.classList.remove('drag-over');
+                    if (isPointInElementRect(e.clientX, e.clientY, sideTrayEl)) sideTrayEl.classList.add('drag-over');
+                    else sideTrayEl.classList.remove('drag-over');
                     drawScene();
                     updateContextMenuPosition();
                 }
@@ -3924,8 +4570,8 @@ Peace Love Unity Respect ❤ - Nev</p>
                 if (bead) {
                     bead.x = mouseX - (draggingState.pointerOffsetX || 0);
                     bead.y = mouseY - (draggingState.pointerOffsetY || 0);
-                    if (isPointInElementRect(e.clientX, e.clientY, sidePlateEl)) sidePlateEl.classList.add('drag-over');
-                    else sidePlateEl.classList.remove('drag-over');
+                    if (isPointInElementRect(e.clientX, e.clientY, sideTrayEl)) sideTrayEl.classList.add('drag-over');
+                    else sideTrayEl.classList.remove('drag-over');
                     drawScene();
                     updateContextMenuPosition();
                 }
@@ -3945,10 +4591,10 @@ Peace Love Unity Respect ❤ - Nev</p>
                 drawScene();
                 updateContextMenuPosition();
 
-                if (isPointInElementRect(e.clientX, e.clientY, sidePlateEl)) {
-                    sidePlateEl.classList.add('drag-over');
+                if (isPointInElementRect(e.clientX, e.clientY, sideTrayEl)) {
+                    sideTrayEl.classList.add('drag-over');
                 } else {
-                    sidePlateEl.classList.remove('drag-over');
+                    sideTrayEl.classList.remove('drag-over');
                 }
             } else if (draggingState.mode === 'ROTATE_ALL') {
                 const currentMouseAngle = Math.atan2(mouseY - circle.y, mouseX - circle.x);
@@ -3975,8 +4621,8 @@ Peace Love Unity Respect ❤ - Nev</p>
             window.removeEventListener('pointermove', onPointerMove);
             window.removeEventListener('pointerup', onPointerUp);
 
-            const droppedOnTray = isPointInElementRect(e.clientX, e.clientY, sidePlateEl);
-            sidePlateEl.classList.remove('drag-over');
+            const droppedOnTray = isPointInElementRect(e.clientX, e.clientY, sideTrayEl);
+            sideTrayEl.classList.remove('drag-over');
 
             if (draggingState.mode === 'NEW' || draggingState.mode === 'NEW_CHARM') {
                 dragGhost.style.display = 'none';
@@ -4003,11 +4649,17 @@ Peace Love Unity Respect ❤ - Nev</p>
                     // 从珠子库直接拖到小托盘：存入托盘，不放上画布
                     saveState();
                     if (draggingState.mode === 'NEW_CHARM') {
-                        sidePlateBeads.push({
+                        const co = draggingState.charmObj;
+                        sideTrayBeads.push({
                             type: 'custom-charm',
                             sizeLevel: 4,
                             scale: sizeLevelScaleMap[4],
-                            charmImg: draggingState.charmObj.img,
+                            ...(co.charmKind
+                                ? { charmKind: co.charmKind, charmColor: co.defaultColor || (
+                                    co.charmKind === 'peace' ? PEACE_CHARM_DEFAULT_COLOR :
+                                    co.charmKind === 'smiley' ? SMILEY_CHARM_DEFAULT_COLOR : CROSS_CHARM_DEFAULT_COLOR
+                                ) }
+                                : { charmImg: co.img }),
                             charmOffset: parseInt(charmOffsetSlider.value) || 70,
                             rotation: 0
                         });
@@ -4015,7 +4667,7 @@ Peace Love Unity Respect ❤ - Nev</p>
                         const colorHex = ponyColorInput.value;
                         const alpha = parseFloat(beadAlphaSlider.value);
                         const level = 4;
-                        sidePlateBeads.push({
+                        sideTrayBeads.push({
                             type: draggingState.type,
                             color: hexToRgba(colorHex, alpha),
                             colorHex: colorHex,
@@ -4029,7 +4681,7 @@ Peace Love Unity Respect ❤ - Nev</p>
                             rotation: 0
                         });
                     }
-                    renderSidePlate();
+                    renderSideTray();
                 } else {
                     const rect = canvas.getBoundingClientRect();
                     if (e.clientX >= rect.left && e.clientX <= rect.right &&
@@ -4056,6 +4708,7 @@ Peace Love Unity Respect ❤ - Nev</p>
                         const newId = Date.now() + Math.random();
 
                         if (draggingState.mode === 'NEW_CHARM') {
+                            const co = draggingState.charmObj;
                             beadsOnString.push({
                                 id: newId,
                                 type: 'custom-charm',
@@ -4064,7 +4717,12 @@ Peace Love Unity Respect ❤ - Nev</p>
                                 y: circle.y + circle.radius * Math.sin(dropAngle),
                                 sizeLevel: 4,
                                 scale: sizeLevelScaleMap[4],
-                                charmImg: draggingState.charmObj.img,
+                                ...(co.charmKind
+                                ? { charmKind: co.charmKind, charmColor: co.defaultColor || (
+                                    co.charmKind === 'peace' ? PEACE_CHARM_DEFAULT_COLOR :
+                                    co.charmKind === 'smiley' ? SMILEY_CHARM_DEFAULT_COLOR : CROSS_CHARM_DEFAULT_COLOR
+                                ) }
+                                : { charmImg: co.img }),
                                 charmOffset: parseInt(charmOffsetSlider.value) || 70,
                                 rotation: 0
                             });
@@ -4123,8 +4781,8 @@ Peace Love Unity Respect ❤ - Nev</p>
                     beadsOnString.sort((a, b) => a.angle - b.angle);
 
                     // 从托盘中移除已放回画布的珠子
-                    sidePlateBeads.splice(draggingState.trayIndex, 1);
-                    renderSidePlate();
+                    sideTrayBeads.splice(draggingState.trayIndex, 1);
+                    renderSideTray();
 
                     selectedBeadIds.clear();
                     selectedBeadIds.add(newId);
@@ -4138,10 +4796,10 @@ Peace Love Unity Respect ❤ - Nev</p>
                     if (droppedOnTray) {
                         saveState();
                         const { id, angle, x, y, ...trayBead } = bead;
-                        sidePlateBeads.push(trayBead);
+                        sideTrayBeads.push(trayBead);
                         beadsOnString = beadsOnString.filter(b => b.id !== bead.id);
                         selectedBeadIds.delete(bead.id);
-                        renderSidePlate();
+                        renderSideTray();
                     } else {
                         // 松开后吸附到距离当前位置最近的轨迹点。
                         const snapAngle = Math.atan2(bead.y - circle.y, bead.x - circle.x);
@@ -4157,8 +4815,15 @@ Peace Love Unity Respect ❤ - Nev</p>
                     autoSaveLastDesign();
                 }
             } else if (draggingState.mode === 'BOX_SELECT') {
+                const didMove = selectionBox && selectionBox.moved;
                 selectionBox = null;
+                // 空白处单击：取消当前选择；真正拖动框选则保留框选结果。
+                if (!didMove) {
+                    selectedBeadIds.clear();
+                }
                 updateSelectionUI();
+                drawScene();
+                autoSaveLastDesign();
             } else {
                 autoSaveLastDesign();
             }
