@@ -1374,7 +1374,7 @@
   #mobilePanelBackdrop { pointer-events:none; }
   #mobileWelcomePanel { display:none !important; visibility:visible; pointer-events:none; }
   #mobileInfoPanel { display:none !important; visibility:visible; pointer-events:none; }
-  :root { --header-height: 58px; }
+  :root { --header-height: 72px; }
   html, body { width:100%; height:100%; height:100dvh; overflow:hidden; }
   body { background:#f7f4ef; }
   header { height:var(--header-height); min-height:var(--header-height); padding:4px 10px; position:relative; }
@@ -1412,14 +1412,14 @@
   .mobile-toolbar-info { width:25px; height:25px; border:2px solid currentColor; border-radius:50%; display:flex; align-items:center; justify-content:center; font:bold 18px Georgia,serif; }
   #mobilePanelBackdrop { position:fixed; inset:0; background:rgba(0,0,0,.26); opacity:0; pointer-events:none; transition:opacity .2s; z-index:2900; }
   body.mobile-tools-open #mobilePanelBackdrop { opacity:1; pointer-events:auto; }
-  #mobileWelcomeToggle { position:fixed; display:block !important; visibility:visible; pointer-events:auto; left:8px; top:64px; z-index:2200; background:rgba(255,255,255,.94); border:1px solid #eee; border-radius:0 0 11px 11px; padding:6px 10px; font-size:.72rem; font-weight:800; box-shadow:0 3px 12px rgba(0,0,0,.08); }
+  #mobileWelcomeToggle { position:fixed; display:block !important; visibility:visible; pointer-events:auto; left:58px; top:calc(var(--header-height) + 2px); z-index:2200; background:rgba(255,255,255,.94); border:1px solid #eee; border-radius:0 0 11px 11px; padding:6px 10px; font-size:.72rem; font-weight:800; box-shadow:0 3px 12px rgba(0,0,0,.08); }
   #mobileWelcomeChevron { margin-left:6px; font-size:.65rem; }
   #mobileWelcomePanel { position:fixed; left:8px; right:8px; top:95px; max-height:38dvh; overflow:auto; z-index:2199; background:rgba(255,255,255,.97); border:1px solid #eee; border-radius:14px; padding:12px 14px; box-shadow:0 8px 24px rgba(0,0,0,.12); display:none; }
   #mobileWelcomePanel.open { display:block !important; pointer-events:auto; }
   #mobileWelcomeText { white-space:pre-line; font-size:.76rem; line-height:1.5; color:#333; }
   #mobileLangSwitch { display:flex !important; }
   .sidebar-scroll-area > .welcome-header .lang-switch { display:none !important; }
-  .lang-switch { position:fixed !important; top:8px !important; left:8px !important; z-index:5000 !important; background:rgba(255,255,255,.96); border-radius:9px; padding:3px 5px; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+  .lang-switch { position:fixed !important; top:calc(var(--header-height) + 2px) !important; left:8px !important; z-index:5000 !important; background:rgba(255,255,255,.96); border-radius:9px; padding:3px 5px; box-shadow:0 2px 10px rgba(0,0,0,.12); }
   .lang-opt { padding:3px 5px; }
   #mobileInfoPanel { position:fixed; left:10px; right:10px; bottom:calc(72px + env(safe-area-inset-bottom)); max-height:65dvh; overflow:auto; background:#fff; border-radius:18px; padding:12px 14px 18px; z-index:4500; box-shadow:0 12px 35px rgba(0,0,0,.2); display:none; }
   #mobileInfoPanel.open { display:block !important; pointer-events:auto; }
@@ -1446,16 +1446,17 @@
 </style>
 
 <style id="mobile-final-ui">
-#mobileReferenceImageBtn,#mobileCanvasHint,#mobileColorPanel{display:none!important;}
+#mobileCanvasHint,#mobileColorPanel{display:none!important;}
 @media (max-width:768px){
-  header .header-subtext{display:block!important;position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:.43rem!important;line-height:1;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;color:#ddd;}
+  header .header-subtext{display:block!important;position:absolute;left:50%;bottom:9px;transform:translateX(-50%);font-size:.65rem!important;line-height:1;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;color:#ddd;}
+  header .main-header-title{position:absolute;left:50%;top:10px;transform:translateX(-50%);font-size:clamp(1.45rem,7.4vw,2rem);line-height:1;}
   #workspace{padding:28px 8px calc(76px + env(safe-area-inset-bottom));align-items:center!important;justify-content:center!important;}
   #workspace canvas#stringCanvas{width:min(88vw,calc(100dvh - var(--header-height) - 190px));height:min(88vw,calc(100dvh - var(--header-height) - 190px));max-height:calc(100dvh - var(--header-height) - 190px);}
   .save-widget-container{display:none!important;}
   #mobileReferenceImageBtn{display:flex!important;position:absolute;top:calc(50% - min(44vw,calc((100dvh - var(--header-height) - 190px)/2)) + 10px);left:calc(50% - min(44vw,calc((100dvh - var(--header-height) - 190px)/2)) + 10px);width:36px;height:36px;align-items:center;justify-content:center;border:0;border-radius:10px;background:rgba(255,255,255,.9);box-shadow:0 2px 10px rgba(0,0,0,.12);color:#222;z-index:2300;padding:7px;}
   #mobileReferenceImageBtn svg{width:100%;height:100%;}
-  #mobileCanvasHint{display:block!important;position:absolute;left:0;right:0;top:calc(50% + min(44vw,calc((100dvh - var(--header-height) - 190px)/2)) + 8px);text-align:center;font-size:.67rem;color:#777;pointer-events:none;z-index:2100;}
-  #sideTray{display:none!important;}
+  #mobileCanvasHint{display:none!important;}
+  #sideTray,#sideTrayItems,#sideTrayLabel{display:none!important;visibility:hidden!important;pointer-events:none!important;}
   #mobileToolbar .mobile-toolbar-bead{background:#000!important;box-shadow:none!important;}
   #mobileToolbar button.active{background:#f2f2f2!important;border-color:#222!important;color:#111!important;}
   #mobileColorPanel{position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));max-height:58dvh;overflow:auto;background:#fff;border-radius:18px;padding:12px 14px 18px;z-index:4500;box-shadow:0 12px 35px rgba(0,0,0,.2);}
@@ -1485,8 +1486,19 @@
   #mobileBeadSizeWrap .size-ticks{margin-top:4px;}
   #infoToast{display:none!important;}
   #beadContextMenu{display:flex;gap:7px;}
-  #beadContextMenu button{display:inline-flex!important;width:auto!important;min-width:84px;height:40px;padding:6px 15px;align-items:center;justify-content:center;white-space:nowrap;font-size:.82rem;}
+  #beadContextMenu button{display:inline-flex!important;width:auto!important;min-width:64px;height:32px;padding:4px 10px;align-items:center;justify-content:center;white-space:nowrap;font-size:.82rem;}
   #beadContextMenu .menu-copy,#beadContextMenu .menu-delete{background:#fff!important;color:#222!important;border:1px solid #ddd!important;}
+  #mobileWatermarkPreviewClose{display:flex;position:absolute;right:10px;top:8px;width:34px;height:34px;border:0;background:rgba(0,0,0,.06);border-radius:50%;align-items:center;justify-content:center;font-size:22px;color:#333;z-index:2;}
+  #mobileWmColorToggle{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px auto 4px;font-size:.78rem;font-weight:700;}
+  #mobileWmColorToggle button{border:1px solid #ddd;border-radius:999px;background:#fff;padding:5px 10px;font-size:.72rem;font-weight:800;}
+  #mobileWmColorToggle button.active{background:#222;color:#fff;border-color:#222;}
+  #mobileWmHint{font-size:.72rem;color:#555;text-align:center;margin:2px 0 8px;}
+  #mobileColorControls{display:flex;flex-direction:column;gap:10px;}
+  #mobileCurrentColorRow{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 0 12px;}
+  #mobileCurrentColor{width:48px;height:48px;border-radius:50%;border:2px solid #ddd;box-shadow:0 1px 5px rgba(0,0,0,.12);padding:0;background:#ff4646;}
+  #mobileRecentLabel{font-size:.78rem;font-weight:800;color:#666;margin:2px 0 4px;}
+  #mobileRecentColors{display:flex;flex-wrap:wrap;gap:8px;}
+  #mobileRecentColors button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.12);padding:0;}
 }
 </style>
 
@@ -1500,7 +1512,10 @@
   #mobileInfoPanel,
   #mobileLangSwitch,
   #mobileWatermarkChoices,
-  #mobileWatermarkHint {
+  #mobileWatermarkHint,
+  #mobileWatermarkPreviewClose,
+  #mobileWmColorToggle,
+  #mobileWmHint {
     display: none !important;
     visibility: hidden !important;
     pointer-events: none !important;
@@ -1773,7 +1788,7 @@ Peace Love Unity Respect ❤ - Nev</p>
             </div>
 
             <canvas id="stringCanvas" width="800" height="800"></canvas>
-            <button id="mobileReferenceImageBtn" type="button" aria-label="Upload reference image" title="上传参考图">
+            <button id="mobileReferenceImageBtn" type="button" aria-label="Upload background image" title="上传画布背景">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.6"/><path d="M4.5 17l4.8-4.7 3.4 3.2 2.5-2.4 4.3 4.2"/></svg>
             </button>
             <div id="mobileCanvasHint">拖拽空白处旋转手链</div>
@@ -1889,11 +1904,14 @@ Peace Love Unity Respect ❤ - Nev</p>
 
     <div id="watermarkPreviewOverlay">
         <div id="watermarkPreviewModal">
+            <button type="button" id="mobileWatermarkPreviewClose" aria-label="关闭">×</button>
             <h3 id="wmPreviewTitle">下载预览</h3>
-            <p class="wm-sub" id="wmPreviewSub">确认无误后点击下载</p>
+            <p class="wm-sub" id="wmPreviewSub">制作完毕！</p>
+            <div id="mobileWmHint">长按保存图片</div>
             <div id="watermarkPreviewImgWrap">
                 <img id="watermarkPreviewImg" alt="预览图" />
             </div>
+            <div id="mobileWmColorToggle"><span>水印颜色：</span><button type="button" id="mobileWmBlack" class="active">黑</button><button type="button" id="mobileWmWhite">白</button></div>
             <div class="wm-actions">
                 <button class="btn btn-secondary" id="watermarkPreviewBackBtn">返回</button>
                 <button class="btn btn-export-short" id="watermarkPreviewDownloadBtn">下载</button>
@@ -3782,12 +3800,17 @@ Peace Love Unity Respect ❤ - Nev</p>
                     ctx.font = '15px Arial';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.fillText(t.uploadText, circle.x, circle.y);
+                    if (window.matchMedia('(max-width: 768px)').matches) {
+                        ctx.fillText(currentLang === 'ZH' ? '点击此处' : 'Click here', circle.x, circle.y - 10);
+                        ctx.fillText(currentLang === 'ZH' ? '上传图片' : 'to upload image', circle.x, circle.y + 10);
+                    } else {
+                        ctx.fillText(t.uploadText, circle.x, circle.y);
+                    }
                 }
             }
             ctx.restore();
 
-            if (showGuideLines && !renderForExport) {
+            if (showGuideLines && !renderForExport && !window.matchMedia('(max-width: 768px)').matches) {
                 ctx.beginPath();
                 ctx.arc(circle.x, circle.y, circle.radius, 0, Math.PI * 2);
                 ctx.strokeStyle = dynamicGuideColor;
@@ -5195,86 +5218,53 @@ Peace Love Unity Respect ❤ - Nev</p>
                 recentFloat.classList.add('mobile-recent-colors');
             }
 
-            // Mobile tray: tapping it with a selected bead sends that bead to the tray.
-            document.getElementById('sideTray').addEventListener('click', (e) => {
-                if (!isMobile() || e.target.closest('.tray-bead-item')) return;
-                if (selectedBeadIds.size !== 1) return;
-                const id = Array.from(selectedBeadIds)[0];
-                const bead = beadsOnString.find(b => b.id === id);
-                if (!bead) return;
-                saveState();
-                const { id:_, angle, x, y, ...trayBead } = bead;
-                sideTrayBeads.push(trayBead);
-                beadsOnString = beadsOnString.filter(b => b.id !== id);
-                selectedBeadIds.clear();
-                renderSideTray();
-                updateSelectionUI();
-                autoSaveLastDesign();
-            });
-
             // Hide reference UI and dashed guides on mobile.
             if (isMobile()) {
-                showGuideLines = false;
-                toggleGuideOff?.classList.add('active');
-                toggleGuideOn?.classList.remove('active');
+                showGuideLines = true;
+                toggleGuideOn?.classList.add('active');
+                toggleGuideOff?.classList.remove('active');
                 drawScene();
             }
 
-            // Mobile save: open the preview immediately, then let the user choose one of six watermark positions.
+            // Mobile save: centered watermark with a black/white toggle.
             const previewOverlay = document.getElementById('watermarkPreviewOverlay');
             const previewImg = document.getElementById('watermarkPreviewImg');
             const previewModal = document.getElementById('watermarkPreviewModal');
-            let wmChoices = document.getElementById('mobileWatermarkChoices');
-            if (!wmChoices) {
-                wmChoices = document.createElement('div');
-                wmChoices.id = 'mobileWatermarkChoices';
-                const positions = [
-                    ['top-left','左上'],['top-center','中上'],['top-right','右上'],
-                    ['bottom-left','左下'],['bottom-center','中下'],['bottom-right','右下']
-                ];
-                positions.forEach(([pos,label]) => {
-                    const b=document.createElement('button'); b.type='button'; b.dataset.pos=pos; b.textContent=label; wmChoices.appendChild(b);
-                });
-                const hint=document.createElement('div'); hint.id='mobileWatermarkHint'; hint.textContent='长按预览图即可保存图片';
-                previewModal.insertBefore(wmChoices, previewModal.querySelector('.wm-actions'));
-                previewModal.insertBefore(hint, previewModal.querySelector('.wm-actions'));
-            }
-            const wmHint = document.getElementById('mobileWatermarkHint');
-            function updateWmChoiceLabels(){
+            const previewClose = document.getElementById('mobileWatermarkPreviewClose');
+            const wmBlack = document.getElementById('mobileWmBlack');
+            const wmWhite = document.getElementById('mobileWmWhite');
+            const wmHint = document.getElementById('mobileWmHint');
+            function updateMobileWmText(){
                 const zh=currentLang==='ZH';
-                const labels=zh?['左上','中上','右上','左下','中下','右下']:['Top Left','Top Center','Top Right','Bottom Left','Bottom Center','Bottom Right'];
-                wmChoices.querySelectorAll('button').forEach((b,i)=>b.textContent=labels[i]);
-                wmHint.textContent=zh?'长按预览图即可保存图片':'Long-press the preview image to save it';
+                const sub=document.getElementById('wmPreviewSub');
+                if(sub)sub.textContent=zh?'制作完毕！':'Finished!';
+                if(wmHint)wmHint.textContent=zh?'长按保存图片':'Long-press to save image';
+                const toggle=document.getElementById('mobileWmColorToggle');
+                if(toggle)toggle.firstElementChild.textContent=zh?'水印颜色：':'Watermark color:';
+                if(wmBlack)wmBlack.textContent=zh?'黑':'Black';
+                if(wmWhite)wmWhite.textContent=zh?'白':'White';
             }
-            async function renderMobileWatermark(pos) {
-                selectedWatermarkPos = pos;
-                wmChoices.querySelectorAll('button').forEach(b=>b.classList.toggle('active', b.dataset.pos===pos));
+            async function renderMobileWatermark(){
+                selectedWatermarkPos='bottom-center';
                 try { await document.fonts.load("17px 'Kirang Haerang'"); } catch(e) {}
-                drawScene(true);
-                drawWatermark(selectedWatermarkPos, selectedWatermarkColor);
-                pendingExportDataUrl = canvas.toDataURL('image/png');
-                drawScene(false);
-                previewImg.src = pendingExportDataUrl;
+                drawScene(true); drawWatermark('bottom-center', selectedWatermarkColor);
+                pendingExportDataUrl=canvas.toDataURL('image/png'); drawScene(false); previewImg.src=pendingExportDataUrl;
             }
-            wmChoices.addEventListener('click', e => {
-                const b=e.target.closest('button'); if (!b) return;
-                renderMobileWatermark(b.dataset.pos);
-            });
+            wmBlack?.addEventListener('click',()=>{selectedWatermarkColor='#1a1a1a';wmBlack.classList.add('active');wmWhite?.classList.remove('active');renderMobileWatermark();});
+            wmWhite?.addEventListener('click',()=>{selectedWatermarkColor='#ffffff';wmWhite.classList.add('active');wmBlack?.classList.remove('active');renderMobileWatermark();});
+            previewClose?.addEventListener('click',()=>{previewOverlay.style.display='none';});
             function openMobileSave() {
                 if (!isMobile()) return;
-                closeSheets();
-                selectedWatermarkColor='#1a1a1a';
-                updateWmChoiceLabels();
-                renderMobileWatermark(selectedWatermarkPos);
-                document.getElementById('watermarkModalOverlay').style.display='none';
-                previewOverlay.style.display='flex';
+                closeSheets(); selectedWatermarkColor='#1a1a1a'; wmBlack?.classList.add('active'); wmWhite?.classList.remove('active');
+                updateMobileWmText(); renderMobileWatermark();
+                document.getElementById('watermarkModalOverlay').style.display='none'; previewOverlay.style.display='flex';
             }
             document.getElementById('saveTabBtn').addEventListener('click', e => {
                 if (isMobile()) { e.stopImmediatePropagation(); openMobileSave(); }
             }, true);
 
             // Also make the mobile canvas behave like a direct rotation surface: blank drag rotates the bracelet anywhere.
-            window.addEventListener('resize', () => { if (isMobile()) { showGuideLines=false; drawScene(); } });
+            window.addEventListener('resize', () => { if (isMobile()) { showGuideLines=true; drawScene(); } });
 
             // Keep desktop language switching reflected in the mobile welcome copy.
             document.getElementById('langZH')?.addEventListener('click', () => setTimeout(syncWelcome, 0));
@@ -5297,7 +5287,7 @@ Peace Love Unity Respect ❤ - Nev</p>
   const beadSection=document.getElementById('mobileBeadSection'), charmSection=document.getElementById('mobileCharmSection');
   const colorPanel=document.getElementById('mobileColorPanel'), colorControls=document.getElementById('mobileColorControls'), toolbar=document.getElementById('mobileToolbar'), backdrop=document.getElementById('mobilePanelBackdrop');
   const beadBtn=document.getElementById('mobileBeadBtn'), colorBtn=document.getElementById('mobileColorBtn'), charmBtn=document.getElementById('mobileCharmBtn'), infoBtn=document.getElementById('mobileInfoBtn'), saveBtn=document.getElementById('mobileBgBtn'), refBtn=document.getElementById('mobileReferenceImageBtn');
-  const centerInput=document.getElementById('centerImageInput'), pony=document.getElementById('ponyColor'), alpha=document.getElementById('beadAlphaSlider'), alphaVal=document.getElementById('beadAlphaVal'), finishOptions=document.getElementById('finishOptions');
+  const centerInput=document.getElementById('centerImageInput'), bgInput=document.getElementById('bgInput'), pony=document.getElementById('ponyColor'), alpha=document.getElementById('beadAlphaSlider'), alphaVal=document.getElementById('beadAlphaVal'), finishOptions=document.getElementById('finishOptions');
   let built=false;
   function build(){
     if(!isMobile()||built)return; built=true;
@@ -5306,21 +5296,22 @@ Peace Love Unity Respect ❤ - Nev</p>
     const wrap=document.createElement('div'); wrap.id='mobileBeadSizeWrap';
     const label=document.createElement('span'); label.className='size-label'; label.id='mobileSizeLabel'; label.textContent='尺寸'; wrap.append(label); if(sizeSlider)wrap.append(sizeSlider); if(ticks)wrap.append(ticks); beadSection?.append(wrap); if(labelNode)labelNode.style.display='none';
     const colorRow=pony?.closest('.control-row'); if(colorRow)colorRow.style.display='none';
-    if(pony&&alpha){
-      const cr=document.createElement('div'); cr.className='mobile-color-row'; cr.innerHTML='<label>颜色</label>'; cr.append(pony); colorControls.append(cr);
-      const ar=document.createElement('div'); ar.className='mobile-color-row'; ar.innerHTML='<label>透明度</label>'; ar.append(alpha); const av=document.createElement('span'); av.id='mobileAlphaValue'; av.textContent=alphaVal?.textContent||'100%'; ar.append(av); colorControls.append(ar);
-      const rgb=document.createElement('div'); rgb.id='mobileRGB'; rgb.innerHTML='<div>RGB</div><div id="mobileRGBValues"></div>'; colorControls.append(rgb);
+    if(pony){
+      const row=document.createElement('div'); row.id='mobileCurrentColorRow';
+      pony.id='mobileCurrentColor'; pony.title='当前颜色'; row.append(pony); colorControls.append(row);
     }
-    if(finishOptions){
-      const title=document.createElement('div'); title.className='mobile-color-row'; title.innerHTML='<label>材质</label>'; colorControls.append(title);
-      const clone=finishOptions.cloneNode(true); clone.id='mobileFinishOptions'; colorControls.append(clone);
-      clone.querySelectorAll('.finish-item').forEach(item=>item.addEventListener('click',()=>{finishOptions.querySelector('.finish-item[data-finish="'+item.dataset.finish+'"]')?.click();clone.querySelectorAll('.finish-item').forEach(x=>x.classList.toggle('active',x.dataset.finish===item.dataset.finish));}));
-      finishOptions.closest('.control-row').style.display='none';
+    const recent=document.getElementById('recentColors');
+    if(recent){
+      const label=document.createElement('div'); label.id='mobileRecentLabel'; label.textContent='最近颜色'; colorControls.append(label);
+      recent.id='mobileRecentColors'; colorControls.append(recent);
+      recent.closest('#recentColorsFloat')?.style.setProperty('display','none','important');
     }
+    if(finishOptions) finishOptions.closest('.control-row').style.display='none';
+    if(alpha) alpha.closest('.control-row')?.style.setProperty('display','none','important');
     if(attr)attr.style.display='none'; updateRGB();
   }
-  function updateRGB(){if(!pony)return;const h=pony.value.slice(1),r=parseInt(h.slice(0,2),16)||0,g=parseInt(h.slice(2,4),16)||0,b=parseInt(h.slice(4,6),16)||0;const box=document.getElementById('mobileRGBValues');if(box)box.innerHTML='<span>R '+r+'</span><span>G '+g+'</span><span>B '+b+'</span>';const av=document.getElementById('mobileAlphaValue');if(av&&alpha)av.textContent=Math.round(+alpha.value*100)+'%';}
-  function close(){document.body.classList.remove('mobile-tools-open','mobile-color-only');beadSection?.classList.remove('mobile-active');charmSection?.classList.remove('mobile-active');colorPanel?.classList.remove('open');toolbar?.querySelectorAll('button').forEach(b=>b.classList.remove('active'));}
+  function updateRGB(){ if(pony) pony.style.background=pony.value; }
+  function close(){document.body.classList.remove('mobile-tools-open','mobile-color-only');document.getElementById('recentColorsFloat')?.style.setProperty('display','none','important');beadSection?.classList.remove('mobile-active');charmSection?.classList.remove('mobile-active');colorPanel?.classList.remove('open');toolbar?.querySelectorAll('button').forEach(b=>b.classList.remove('active'));}
   function open(kind,btn){if(!isMobile())return;build();const same=btn.classList.contains('active');close();if(same)return;document.body.classList.add('mobile-tools-open');btn.classList.add('active');if(kind==='bead')beadSection?.classList.add('mobile-active');if(kind==='charm')charmSection?.classList.add('mobile-active');if(kind==='color'){colorPanel?.classList.add('open');document.body.classList.add('mobile-color-only');}}
   beadBtn?.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open('bead',beadBtn);},true);
   colorBtn?.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open('color',colorBtn);},true);
@@ -5333,14 +5324,20 @@ Peace Love Unity Respect ❤ - Nev</p>
   },true);
   saveBtn?.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(isMobile())document.getElementById('saveTabBtn')?.click();},true);
   backdrop?.addEventListener('pointerdown',()=>{if(isMobile())close();},true);
-  refBtn?.addEventListener('click',()=>centerInput?.click());
+  document.getElementById('stringCanvas')?.addEventListener('pointerdown',e=>{
+    if(!isMobile())return;
+    if(e.target===document.getElementById('stringCanvas') && !e.defaultPrevented){
+      const menu=document.getElementById('beadContextMenu'); if(menu) menu.style.display='none';
+    }
+  },false);
+  refBtn?.addEventListener('click',()=>bgInput?.click());
   pony?.addEventListener('input',updateRGB);alpha?.addEventListener('input',updateRGB);
   const mobileLangToggle=document.getElementById('mobileLangToggle');
   function syncLangToggle(){if(!mobileLangToggle)return; mobileLangToggle.textContent=(typeof currentLang!=='undefined'&&currentLang==='ENG')?'中文':'ENG';}
   mobileLangToggle?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(typeof switchLanguage==='function')switchLanguage((typeof currentLang!=='undefined'&&currentLang==='ENG')?'ZH':'ENG');mobileOnly();syncLangToggle();});
   document.getElementById('langZH')?.addEventListener('click',()=>setTimeout(syncLangToggle,0));
   document.getElementById('langENG')?.addEventListener('click',()=>setTimeout(syncLangToggle,0));
-  function mobileOnly(){if(!isMobile())return; const zh=(typeof currentLang==='undefined'||currentLang==='ZH'); const sl=document.getElementById('mobileSizeLabel'); if(sl)sl.textContent=zh?'尺寸':'Size'; const ct=document.getElementById('mobileColorTitle'); if(ct)ct.textContent=zh?'颜色':'Color'; const labels=colorControls?.querySelectorAll('.mobile-color-row label'); if(labels&&labels.length>=3){labels[0].textContent=zh?'颜色':'Color';labels[1].textContent=zh?'透明度':'Opacity';labels[2].textContent=zh?'材质':'Material';} const hint=document.getElementById('mobileCanvasHint'); if(hint)hint.textContent=zh?'拖拽空白处旋转手链':'Drag empty space to rotate bracelet'; document.getElementById('sideTray')?.style.setProperty('display','none','important');document.getElementById('infoToast')?.style.setProperty('display','none','important');const c=document.getElementById('txtMenuCopy'),d=document.getElementById('txtMenuDelete');if(c)c.textContent='复制';if(d)d.textContent='删除';if(typeof showGuideLines!=='undefined'){showGuideLines=true;drawScene();}}
+  function mobileOnly(){if(!isMobile())return; const zh=(typeof currentLang==='undefined'||currentLang==='ZH'); const sl=document.getElementById('mobileSizeLabel'); if(sl)sl.textContent=zh?'尺寸':'Size'; const ct=document.getElementById('mobileColorTitle'); if(ct)ct.textContent=zh?'颜色':'Color'; const labels=colorControls?.querySelectorAll('.mobile-color-row label'); if(labels&&labels.length>=3){labels[0].textContent=zh?'颜色':'Color';labels[1].textContent=zh?'透明度':'Opacity';labels[2].textContent=zh?'材质':'Material';} document.getElementById('sideTray')?.style.setProperty('display','none','important');document.getElementById('infoToast')?.style.setProperty('display','none','important');const c=document.getElementById('txtMenuCopy'),d=document.getElementById('txtMenuDelete');if(c)c.textContent=zh?'复制':'Duplicate';if(d)d.textContent=zh?'删除':'Delete';if(typeof showGuideLines!=='undefined'){showGuideLines=true;drawScene();}}
   window.addEventListener('resize',()=>{if(isMobile()){build();mobileOnly();syncLangToggle();}});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{build();mobileOnly();syncLangToggle();});else{build();mobileOnly();syncLangToggle();}
 })();
