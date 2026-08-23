@@ -1361,6 +1361,7 @@
 #mobileToolbar,
 #mobilePanelBackdrop,
 #mobileInfoPanel,
+#mobileColorPanel,
 #mobileWatermarkChoices,
 #mobileWatermarkHint {
   display: none !important;
@@ -1444,6 +1445,51 @@
 }
 </style>
 
+<style id="mobile-final-ui">
+#mobileReferenceImageBtn,#mobileCanvasHint,#mobileColorPanel{display:none!important;}
+@media (max-width:768px){
+  header .header-subtext{display:block!important;position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:.43rem!important;line-height:1;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;color:#ddd;}
+  #workspace{padding:28px 8px calc(76px + env(safe-area-inset-bottom));align-items:center!important;justify-content:center!important;}
+  #workspace canvas#stringCanvas{width:min(88vw,calc(100dvh - var(--header-height) - 190px));height:min(88vw,calc(100dvh - var(--header-height) - 190px));max-height:calc(100dvh - var(--header-height) - 190px);}
+  .save-widget-container{display:none!important;}
+  #mobileReferenceImageBtn{display:flex!important;position:absolute;top:calc(50% - min(44vw,calc((100dvh - var(--header-height) - 190px)/2)) + 10px);left:calc(50% - min(44vw,calc((100dvh - var(--header-height) - 190px)/2)) + 10px);width:36px;height:36px;align-items:center;justify-content:center;border:0;border-radius:10px;background:rgba(255,255,255,.9);box-shadow:0 2px 10px rgba(0,0,0,.12);color:#222;z-index:2300;padding:7px;}
+  #mobileReferenceImageBtn svg{width:100%;height:100%;}
+  #mobileCanvasHint{display:block!important;position:absolute;left:0;right:0;top:calc(50% + min(44vw,calc((100dvh - var(--header-height) - 190px)/2)) + 8px);text-align:center;font-size:.67rem;color:#777;pointer-events:none;z-index:2100;}
+  #sideTray{display:none!important;}
+  #mobileToolbar .mobile-toolbar-bead{background:#000!important;box-shadow:none!important;}
+  #mobileToolbar button.active{background:#f2f2f2!important;border-color:#222!important;color:#111!important;}
+  #mobileColorPanel{position:fixed;left:10px;right:10px;bottom:calc(72px + env(safe-area-inset-bottom));max-height:58dvh;overflow:auto;background:#fff;border-radius:18px;padding:12px 14px 18px;z-index:4500;box-shadow:0 12px 35px rgba(0,0,0,.2);}
+  #mobileColorPanel.open{display:block!important;}
+  body.mobile-color-only #sidebar{transform:translateY(105%)!important;}
+  .mobile-sheet-title{font-weight:800;font-size:1rem;margin:0 0 10px;}
+  #mobileColorControls .mobile-color-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eee;}
+  #mobileColorControls .mobile-color-row label{font-size:.82rem;font-weight:700;min-width:68px;}
+  #mobileColorControls input[type=color]{width:44px;height:36px;padding:0;border:1px solid #ddd;border-radius:8px;background:#fff;}
+  #mobileColorControls input[type=range]{flex:1;}
+  #mobileRGB{margin:8px 0 12px;padding:9px 10px;border-radius:10px;background:#f7f7f7;font:600 .78rem/1.4 Arial,sans-serif;color:#444;}
+  #mobileRGBValues{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:5px;}
+  #mobileRGBValues span{background:#fff;border:1px solid #e5e5e5;border-radius:7px;padding:5px;text-align:center;}
+  #mobileColorControls .finish-options{display:flex!important;gap:8px;flex-wrap:wrap;}
+  #mobileColorControls .finish-item{min-width:78px;flex:1;}
+  #sidebar{height:min(66dvh,560px)!important;max-height:66dvh!important;}
+  #mobileBeadSection{display:none;}
+  #mobileBeadSection.mobile-active{display:block!important;}
+  #mobileCharmSection{display:none;}
+  #mobileCharmSection.mobile-active{display:block!important;}
+  #mobileAttrSection{display:none!important;}
+  #sidebar .action-group{display:none!important;}
+  #mobileBeadSection .control-row:first-of-type{display:none!important;}
+  #mobileBeadSection .letter-only-control{display:none!important;}
+  #mobileBeadSizeWrap{display:block!important;margin-top:14px;padding-top:12px;border-top:1px solid #eee;}
+  #mobileBeadSizeWrap .size-label{font-size:.82rem;font-weight:700;margin-bottom:6px;display:block;}
+  #mobileBeadSizeWrap .size-ticks{margin-top:4px;}
+  #infoToast{display:none!important;}
+  #beadContextMenu{display:flex;gap:7px;}
+  #beadContextMenu button{display:inline-flex!important;width:auto!important;min-width:84px;height:40px;padding:6px 15px;align-items:center;justify-content:center;white-space:nowrap;font-size:.82rem;}
+  #beadContextMenu .menu-copy,#beadContextMenu .menu-delete{background:#fff!important;color:#222!important;border:1px solid #ddd!important;}
+}
+</style>
+
 <style id="desktop-hide-mobile-only-ui">
 /* Mobile-only UI must never appear on desktop. */
 @media (min-width: 769px) {
@@ -1475,7 +1521,7 @@
 
     <header>
         <h1 class="main-header-title" id="txtMainTitle">KANDI WITH NEV</h1>
-        <div id="mobileLangSwitch" class="lang-switch"><span class="lang-opt" id="mobileLangENG">ENG</span><span>/</span><span class="lang-opt active" id="mobileLangZH">中文</span></div>
+        <div id="mobileLangSwitch" class="lang-switch"><span class="lang-opt" id="mobileLangToggle">ENG</span></div>
         <p class="header-subtext" id="txtSubTitle">小红书 @獭类生物Nev | @Nev獭（工作号）</p>
     </header>
 
@@ -1727,6 +1773,10 @@ Peace Love Unity Respect ❤ - Nev</p>
             </div>
 
             <canvas id="stringCanvas" width="800" height="800"></canvas>
+            <button id="mobileReferenceImageBtn" type="button" aria-label="Upload reference image" title="上传参考图">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.6"/><path d="M4.5 17l4.8-4.7 3.4 3.2 2.5-2.4 4.3 4.2"/></svg>
+            </button>
+            <div id="mobileCanvasHint">拖拽空白处旋转手链</div>
             <div id="beadContextMenu">
                 <button class="menu-copy" id="menuCopyBtn"><span id="txtMenuCopy">📋 复制</span></button>
                 <button class="menu-delete" id="menuDeleteBtn"><span id="txtMenuDelete">🗑️ 删除</span></button>
@@ -1752,8 +1802,8 @@ Peace Love Unity Respect ❤ - Nev</p>
         <div id="mobileWelcomeText"></div>
     </div>
     <div id="mobileToolbar" aria-label="Mobile tools">
-        <button type="button" id="mobileBgBtn" aria-label="Upload background">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 16V3"/><path d="m7 8 5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+        <button type="button" id="mobileBgBtn" aria-label="Save design">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
         </button>
         <button type="button" id="mobileBeadBtn" aria-label="Beads"><span class="mobile-toolbar-bead"></span></button>
         <button type="button" id="mobileColorBtn" aria-label="Colors"><span id="mobileColorDot"></span></button>
@@ -1765,6 +1815,11 @@ Peace Love Unity Respect ❤ - Nev</p>
         <div class="mobile-sheet-handle"></div>
         <div class="mobile-info-title" id="mobileInfoTitle">珠子统计</div>
         <div id="mobileInfoCounts"></div>
+    </div>
+    <div id="mobileColorPanel" class="mobile-sheet-panel" aria-hidden="true">
+        <div class="mobile-sheet-handle"></div>
+        <div class="mobile-sheet-title" id="mobileColorTitle">颜色</div>
+        <div id="mobileColorControls"></div>
     </div>
     <div id="drag-ghost"></div>
     <input id="directLetterEditor" maxlength="1" aria-label="Edit letter">
@@ -5235,6 +5290,60 @@ Peace Love Unity Respect ❤ - Nev</p>
             document.getElementById('langENG')?.addEventListener('click', () => setTimeout(syncMobileLang, 0));
             syncMobileLang();
         })();
+</script>
+<script id="mobile-final-ui-js">
+(function(){
+  const isMobile=()=>window.matchMedia('(max-width:768px)').matches;
+  const beadSection=document.getElementById('mobileBeadSection'), charmSection=document.getElementById('mobileCharmSection');
+  const colorPanel=document.getElementById('mobileColorPanel'), colorControls=document.getElementById('mobileColorControls'), toolbar=document.getElementById('mobileToolbar'), backdrop=document.getElementById('mobilePanelBackdrop');
+  const beadBtn=document.getElementById('mobileBeadBtn'), colorBtn=document.getElementById('mobileColorBtn'), charmBtn=document.getElementById('mobileCharmBtn'), infoBtn=document.getElementById('mobileInfoBtn'), saveBtn=document.getElementById('mobileBgBtn'), refBtn=document.getElementById('mobileReferenceImageBtn');
+  const centerInput=document.getElementById('centerImageInput'), pony=document.getElementById('ponyColor'), alpha=document.getElementById('beadAlphaSlider'), alphaVal=document.getElementById('beadAlphaVal'), finishOptions=document.getElementById('finishOptions');
+  let built=false;
+  function build(){
+    if(!isMobile()||built)return; built=true;
+    const sizeSlider=document.getElementById('beadLevelSlider'), ticks=document.getElementById('beadLevelTicks'), attr=document.getElementById('mobileAttrSection');
+    const labelNode=sizeSlider?.previousElementSibling;
+    const wrap=document.createElement('div'); wrap.id='mobileBeadSizeWrap';
+    const label=document.createElement('span'); label.className='size-label'; label.id='mobileSizeLabel'; label.textContent='尺寸'; wrap.append(label); if(sizeSlider)wrap.append(sizeSlider); if(ticks)wrap.append(ticks); beadSection?.append(wrap); if(labelNode)labelNode.style.display='none';
+    const colorRow=pony?.closest('.control-row'); if(colorRow)colorRow.style.display='none';
+    if(pony&&alpha){
+      const cr=document.createElement('div'); cr.className='mobile-color-row'; cr.innerHTML='<label>颜色</label>'; cr.append(pony); colorControls.append(cr);
+      const ar=document.createElement('div'); ar.className='mobile-color-row'; ar.innerHTML='<label>透明度</label>'; ar.append(alpha); const av=document.createElement('span'); av.id='mobileAlphaValue'; av.textContent=alphaVal?.textContent||'100%'; ar.append(av); colorControls.append(ar);
+      const rgb=document.createElement('div'); rgb.id='mobileRGB'; rgb.innerHTML='<div>RGB</div><div id="mobileRGBValues"></div>'; colorControls.append(rgb);
+    }
+    if(finishOptions){
+      const title=document.createElement('div'); title.className='mobile-color-row'; title.innerHTML='<label>材质</label>'; colorControls.append(title);
+      const clone=finishOptions.cloneNode(true); clone.id='mobileFinishOptions'; colorControls.append(clone);
+      clone.querySelectorAll('.finish-item').forEach(item=>item.addEventListener('click',()=>{finishOptions.querySelector('.finish-item[data-finish="'+item.dataset.finish+'"]')?.click();clone.querySelectorAll('.finish-item').forEach(x=>x.classList.toggle('active',x.dataset.finish===item.dataset.finish));}));
+      finishOptions.closest('.control-row').style.display='none';
+    }
+    if(attr)attr.style.display='none'; updateRGB();
+  }
+  function updateRGB(){if(!pony)return;const h=pony.value.slice(1),r=parseInt(h.slice(0,2),16)||0,g=parseInt(h.slice(2,4),16)||0,b=parseInt(h.slice(4,6),16)||0;const box=document.getElementById('mobileRGBValues');if(box)box.innerHTML='<span>R '+r+'</span><span>G '+g+'</span><span>B '+b+'</span>';const av=document.getElementById('mobileAlphaValue');if(av&&alpha)av.textContent=Math.round(+alpha.value*100)+'%';}
+  function close(){document.body.classList.remove('mobile-tools-open','mobile-color-only');beadSection?.classList.remove('mobile-active');charmSection?.classList.remove('mobile-active');colorPanel?.classList.remove('open');toolbar?.querySelectorAll('button').forEach(b=>b.classList.remove('active'));}
+  function open(kind,btn){if(!isMobile())return;build();const same=btn.classList.contains('active');close();if(same)return;document.body.classList.add('mobile-tools-open');btn.classList.add('active');if(kind==='bead')beadSection?.classList.add('mobile-active');if(kind==='charm')charmSection?.classList.add('mobile-active');if(kind==='color'){colorPanel?.classList.add('open');document.body.classList.add('mobile-color-only');}}
+  beadBtn?.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open('bead',beadBtn);},true);
+  colorBtn?.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open('color',colorBtn);},true);
+  charmBtn?.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();open('charm',charmBtn);},true);
+  infoBtn?.addEventListener('click',e=>{
+    if(!isMobile())return; e.preventDefault(); e.stopImmediatePropagation(); build();
+    const panel=document.getElementById('mobileInfoPanel'); const already=panel?.classList.contains('open'); close();
+    if(already)return;
+    try{ if(typeof recentCountMode!=='undefined') recentCountMode=true; if(typeof renderBeadCounts==='function') renderBeadCounts(); const counts=document.getElementById('mobileInfoCounts'); const src=document.getElementById('beadCounts'); if(counts)counts.innerHTML=src?.innerHTML||'<div style=\"color:#777\">暂无珠子</div>'; panel?.classList.add('open'); e.currentTarget.classList.add('active'); }catch(err){}
+  },true);
+  saveBtn?.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(isMobile())document.getElementById('saveTabBtn')?.click();},true);
+  backdrop?.addEventListener('pointerdown',()=>{if(isMobile())close();},true);
+  refBtn?.addEventListener('click',()=>centerInput?.click());
+  pony?.addEventListener('input',updateRGB);alpha?.addEventListener('input',updateRGB);
+  const mobileLangToggle=document.getElementById('mobileLangToggle');
+  function syncLangToggle(){if(!mobileLangToggle)return; mobileLangToggle.textContent=(typeof currentLang!=='undefined'&&currentLang==='ENG')?'中文':'ENG';}
+  mobileLangToggle?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(typeof switchLanguage==='function')switchLanguage((typeof currentLang!=='undefined'&&currentLang==='ENG')?'ZH':'ENG');mobileOnly();syncLangToggle();});
+  document.getElementById('langZH')?.addEventListener('click',()=>setTimeout(syncLangToggle,0));
+  document.getElementById('langENG')?.addEventListener('click',()=>setTimeout(syncLangToggle,0));
+  function mobileOnly(){if(!isMobile())return; const zh=(typeof currentLang==='undefined'||currentLang==='ZH'); const sl=document.getElementById('mobileSizeLabel'); if(sl)sl.textContent=zh?'尺寸':'Size'; const ct=document.getElementById('mobileColorTitle'); if(ct)ct.textContent=zh?'颜色':'Color'; const labels=colorControls?.querySelectorAll('.mobile-color-row label'); if(labels&&labels.length>=3){labels[0].textContent=zh?'颜色':'Color';labels[1].textContent=zh?'透明度':'Opacity';labels[2].textContent=zh?'材质':'Material';} const hint=document.getElementById('mobileCanvasHint'); if(hint)hint.textContent=zh?'拖拽空白处旋转手链':'Drag empty space to rotate bracelet'; document.getElementById('sideTray')?.style.setProperty('display','none','important');document.getElementById('infoToast')?.style.setProperty('display','none','important');const c=document.getElementById('txtMenuCopy'),d=document.getElementById('txtMenuDelete');if(c)c.textContent='复制';if(d)d.textContent='删除';if(typeof showGuideLines!=='undefined'){showGuideLines=true;drawScene();}}
+  window.addEventListener('resize',()=>{if(isMobile()){build();mobileOnly();syncLangToggle();}});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{build();mobileOnly();syncLangToggle();});else{build();mobileOnly();syncLangToggle();}
+})();
 </script>
 </body>
 </html>
